@@ -1,0 +1,16 @@
+---
+layout: null
+---
+[
+{%- assign first = true -%}
+{%- assign formats = ".jpg,.jpeg,.png,.webp,.avif" | split: "," -%}
+{%- for asset in site.static_files -%}
+  {%- assign prefix = asset.path | slice: 0, 8 -%}
+  {%- assign ext = asset.extname | downcase -%}
+  {%- if prefix == "/photos/" and formats contains ext -%}
+    {%- unless first -%},{%- endunless -%}
+    {{- asset.path | remove_first: "/" | jsonify -}}
+    {%- assign first = false -%}
+  {%- endif -%}
+{%- endfor -%}
+]

@@ -1,1 +1,50 @@
-<h1>欢迎来到我的个人网站</h1>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Shiyu Chen（RoketrP）的摄影集与个人主页。浏览照片、翻看系列，也可以了解我的应用和工程项目。">
+  <title>Shiyu Chen · 个人网站与摄影集</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#index">跳到照片索引</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top">Shiyu Chen<span aria-hidden="true">.</span></a>
+    <span class="brand-note">PHOTO ARCHIVE</span>
+    <nav aria-label="主导航"><a href="#index">摄影集</a><a href="#about">关于我</a><a class="github" href="https://github.com/RoketrP">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="cover wrap" aria-label="摄影集封面">
+      <div class="frame">
+        <img id="hero-img" alt="">
+        <div class="frame-top"><span class="viewmark" aria-hidden="true"></span><span id="cover-series"></span></div>
+        <div class="frame-copy"><p id="cover-en" lang="en"></p><h1 id="cover-title">摄影集</h1><button id="enlarge" type="button">查看大图 <span aria-hidden="true">⤢</span></button></div>
+      </div>
+      <div class="filmbar"><div class="frame-info"><span class="counter" id="cover-count"></span><span class="credit" id="cover-credit"></span></div><div class="arrows"><button type="button" id="previous" aria-label="上一张封面照片">←</button><button type="button" id="next" aria-label="下一张封面照片">→</button></div></div>
+    </section>
+    <p id="load-status" class="wrap" role="status" hidden></p>
+    <noscript><p class="wrap">请开启 JavaScript 浏览摄影集。</p></noscript>
+    <section class="wrap index" id="index" aria-labelledby="index-title">
+      <div class="section-head"><div><p class="eyebrow"><i></i> CONTACT SHEET</p><h2 id="index-title">影像索引<span id="total"></span></h2></div><div id="filters" aria-label="按系列查看" role="group"></div></div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-inner">
+      <div><p class="eyebrow"><i></i> ABOUT</p><h2 id="about-title">镜头之外</h2></div>
+      <div class="bio"><h3>你好，我是 Shiyu Chen。</h3><p>我在 GitHub 上用 RoketrP 这个名字。除了整理照片，我也写 Swift 应用。映位相机就是一个和摄影有关的小工具。把旧照片叠在 iPhone 取景器上，回到原地时，就能对着当时的构图再拍一张。</p><p>我还做了 Mac 菜单栏工具 QuotaBar，以及配合《信号与线性系统》教材使用的交互式仿真。</p>
+      <div class="bio-links"><a href="https://github.com/RoketrP/QuotaBar">QuotaBar ↗</a><a href="https://github.com/RoketrP/Signal-Linear-System-WuDaZheng-Simulator">信号仿真 ↗</a><a href="https://github.com/RoketrP">GitHub ↗</a></div></div>
+    </div></section>
+  </main>
+  <footer class="wrap"><span>Shiyu Chen <b>/</b> RoketrP</span><a href="#top">回到顶部 ↑</a></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-inner">
+      <div class="viewer-bar"><span id="viewer-count"></span><button id="close" type="button" aria-label="关闭大图">关闭 ×</button></div>
+      <div class="viewer-stage"><img id="viewer-img" alt=""></div>
+      <div class="viewer-bottom"><div><h2 id="viewer-title"></h2><span id="viewer-credit"></span></div><div class="arrows"><button id="viewer-prev" type="button" aria-label="上一张照片">←</button><button id="viewer-next" type="button" aria-label="下一张照片">→</button></div></div>
+    </div>
+  </dialog>
+</body>
+</html>
