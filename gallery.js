@@ -263,22 +263,39 @@ for (const button of document.querySelectorAll(".theme")) {
 /* ==================== OPENING CURTAIN ==================== */
 const opening = byId("opening");
 let introTimer;
+let skipTimer;
 
-function endOpening() {
+function finishOpening() {
   clearTimeout(introTimer);
+  clearTimeout(skipTimer);
   opening.hidden = true;
+  opening.classList.remove("is-leaving");
   document.querySelector("main").inert = false;
+}
+
+function skipOpening() {
+  if (opening.hidden || opening.classList.contains("is-leaving")) return;
+  clearTimeout(introTimer);
+  opening.classList.add("is-leaving");
+  skipTimer = setTimeout(finishOpening, 360);
 }
 
 function playOpening() {
   if (reducedMotion.matches) return;
   clearTimeout(introTimer);
+  clearTimeout(skipTimer);
+  opening.classList.remove("is-leaving");
+  opening.hidden = true;
+  void opening.offsetWidth;
   opening.hidden = false;
   document.querySelector("main").inert = true;
-  introTimer = setTimeout(endOpening, 1480);
+  introTimer = setTimeout(finishOpening, 3420);
 }
 
-byId("skip-opening").onclick = endOpening;
+byId("skip-opening").onclick = skipOpening;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !opening.hidden) skipOpening();
+});
 byId("replay").onclick = () => {
   window.scrollTo({ top: 0, behavior: "instant" });
   history.replaceState(null, "", "#top");
