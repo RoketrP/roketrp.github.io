@@ -11,11 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Noto+Serif+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script defer src="gallery.js?v=4"></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script defer src="gallery.js?v=5"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#about">跳到个人介绍</a>
+  <a class="skip" href="#about" data-i18n="skip">跳到个人介绍</a>
 
   <div class="opening" id="opening" hidden>
     <div class="opening-glow" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
       <span class="opening-rule" aria-hidden="true"></span>
       <span class="opening-sub" lang="en">PHOTOGRAPHY · PERCEPTION</span>
     </div>
-    <button id="skip-opening" type="button">跳过 ↗</button>
+    <button id="skip-opening" type="button" data-i18n="skipOpening">跳过 ↗</button>
   </div>
 
   <header class="site-header" id="site-header">
@@ -65,10 +65,11 @@
         <small class="identity-handle" lang="en">RoketrP</small>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="#about">关于我</a>
-        <a href="#projects">作品</a>
-        <a href="#experience">经历</a>
-        <a href="#index">摄影集</a>
+        <a href="#about" data-i18n="navAbout">关于我</a>
+        <a href="#projects" data-i18n="navWorks">作品</a>
+        <a href="#experience" data-i18n="navExp">经历</a>
+        <a href="#index" data-i18n="navArchive">摄影集</a>
+        <button class="lang-toggle" id="lang-toggle" type="button" lang="en" aria-label="Switch to English">EN</button>
         <button class="theme" type="button" aria-label="切换明暗主题">
           <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
           <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -85,12 +86,12 @@
       <div class="wall-foot">
         <div class="wall-actions">
           <button id="motion" type="button" aria-pressed="false">暂停</button>
-          <button id="shuffle" type="button">换序</button>
+          <button id="shuffle" type="button" data-i18n="shuffle">换序</button>
           <span class="foot-sep" aria-hidden="true"></span>
           <a href="#index" id="wall-info">摄影索引 ↗</a>
         </div>
         <a class="down" href="#about" aria-label="向下浏览个人介绍与作品">
-          <span class="down-label">关于我与作品</span>
+          <span class="down-label" data-i18n="downLabel">关于我与作品</span>
           <span class="down-arrow" aria-hidden="true">↓</span>
         </a>
       </div>
@@ -106,12 +107,12 @@
             <h1 id="name">Shiyu Chen</h1>
             <span class="handle" lang="en">@RoketrP</span>
           </div>
-          <p class="interests">模式识别 <span aria-hidden="true">/</span> 计算机视觉 <span aria-hidden="true">/</span> 视觉语言模型</p>
-          <p class="roles">本科生 · 人工智能与自动化协会会长 · 独立开发者</p>
+          <p class="interests" data-i18n-html="interests">模式识别 <span aria-hidden="true">/</span> 计算机视觉 <span aria-hidden="true">/</span> 视觉语言模型</p>
+          <p class="roles" data-i18n="roles">本科生 · 人工智能与自动化协会会长 · 独立开发者</p>
           <div class="bio-copy">
-            <p>目前就读于黄冈师范学院电气工程及其自动化专业，担任人工智能与自动化协会会长。</p>
-            <p>我的主要兴趣是<strong>模式识别与计算机视觉</strong>，希望探索人工智能如何感知、理解和描述真实世界。目前正在开展复杂场景中小目标视觉定位的相关研究，尝试从模型结构、实验现象和算法机制出发，探索更加可靠的视觉定位方法。</p>
-            <p>在科研之外，我也参与机器人系统开发，并独立开发 macOS 和 iOS 应用。我喜欢将自己的想法转化为能够实际运行的产品，也喜欢通过摄影记录生活中值得留意的瞬间。</p>
+            <p data-i18n="bio1">目前就读于黄冈师范学院电气工程及其自动化专业，担任人工智能与自动化协会会长。</p>
+            <p data-i18n-html="bio2">我的主要兴趣是<strong>模式识别与计算机视觉</strong>，希望探索人工智能如何感知、理解和描述真实世界。目前正在开展复杂场景中小目标视觉定位的相关研究，尝试从模型结构、实验现象和算法机制出发，探索更加可靠的视觉定位方法。</p>
+            <p data-i18n="bio3">在科研之外，我也参与机器人系统开发，并独立开发 macOS 和 iOS 应用。我喜欢将自己的想法转化为能够实际运行的产品，也喜欢通过摄影记录生活中值得留意的瞬间。</p>
           </div>
         </div>
 
@@ -124,31 +125,31 @@
           </figure>
           <div class="colophon">
             <div class="colophon-row">
-              <span class="colophon-key">学校</span>
-              <span class="colophon-val">黄冈师范学院</span>
+              <span class="colophon-key" data-i18n="colSchoolKey">学校</span>
+              <span class="colophon-val" data-i18n="colSchoolVal">黄冈师范学院</span>
             </div>
             <div class="colophon-row">
-              <span class="colophon-key">专业</span>
-              <span class="colophon-val">电气工程及其自动化</span>
+              <span class="colophon-key" data-i18n="colMajorKey">专业</span>
+              <span class="colophon-val" data-i18n="colMajorVal">电气工程及其自动化</span>
             </div>
             <div class="colophon-row">
-              <span class="colophon-key">方向</span>
+              <span class="colophon-key" data-i18n="colFocusKey">方向</span>
               <span class="colophon-val" lang="en">Pattern Recognition &amp; Computer Vision</span>
             </div>
             <div class="colophon-row">
-              <span class="colophon-key">开发</span>
+              <span class="colophon-key" data-i18n="colDevKey">开发</span>
               <span class="colophon-val" lang="en">Independent Developer</span>
             </div>
             <div class="colophon-row">
-              <span class="colophon-key">器材</span>
-              <span class="colophon-val" lang="en">35mm · Sony α6100 · iPhone 16 Pro</span>
+              <span class="colophon-key" data-i18n="colGearKey">器材</span>
+              <span class="colophon-val" lang="en">35mm · Sony α6100</span>
             </div>
             <a class="colophon-row colophon-link" href="https://github.com/RoketrP" target="_blank" rel="noreferrer">
               <span class="colophon-key" lang="en">GitHub</span>
               <span class="colophon-val" lang="en">RoketrP <span class="arrow" aria-hidden="true">↗</span></span>
             </a>
             <a class="colophon-row colophon-link" href="#index">
-              <span class="colophon-key">摄影集</span>
+              <span class="colophon-key" data-i18n="colArchiveKey">摄影集</span>
               <span class="colophon-val" lang="en">Photography <span class="arrow" aria-hidden="true">↓</span></span>
             </a>
           </div>
@@ -159,8 +160,8 @@
         <div class="projects-grid">
           <div class="projects-aside">
             <p class="eyebrow" lang="en">02 / RESEARCH &amp; WORKS</p>
-            <h2 id="projects-title">科研与作品</h2>
-            <p class="projects-lead">围绕模式识别与视觉定位展开本科科研，也在机器人系统、独立应用与专业仿真中持续动手实践。</p>
+            <h2 id="projects-title" data-i18n="worksTitle">科研与作品</h2>
+            <p class="projects-lead" data-i18n="worksLead">围绕模式识别与视觉定位展开本科科研，也在机器人系统、独立应用与专业仿真中持续动手实践。</p>
             <p class="projects-meta" lang="en">01 RESEARCH · 05 PROJECTS</p>
           </div>
 
@@ -186,18 +187,18 @@
                 </div>
                 <div class="research-heading">
                   <div class="project-head">
-                    <h3 id="research-title">复杂场景中的小目标视觉定位</h3>
-                    <span class="badge">研究中</span>
+                    <h3 id="research-title" data-i18n="resTitle">复杂场景中的小目标视觉定位</h3>
+                    <span class="badge" data-i18n="resStatus">研究中</span>
                   </div>
                   <p class="project-en" lang="en">Fine-grained Visual Grounding for Small Objects</p>
-                  <small>本科科研 · 模式识别 · 计算机视觉 · 视觉语言模型</small>
+                  <small data-i18n="resMeta">本科科研 · 模式识别 · 计算机视觉 · 视觉语言模型</small>
                 </div>
               </div>
-              <p class="research-desc">基于 GroundingPI，研究复杂场景中小目标的视觉定位问题，探索局部裁剪、多尺度推理与自适应精细定位策略，分析不同空间上下文对模型定位表现的影响。</p>
-              <p class="research-topic"><span>当前研究课题</span>何时局部裁剪有助于航拍小目标定位——基于 GroundingPI 的配对实验研究</p>
+              <p class="research-desc" data-i18n="resDesc">基于 GroundingPI，研究复杂场景中小目标的视觉定位问题，探索局部裁剪、多尺度推理与自适应精细定位策略，分析不同空间上下文对模型定位表现的影响。</p>
+              <p class="research-topic" data-i18n-html="resTopic"><span>当前研究课题</span>何时局部裁剪有助于航拍小目标定位——基于 GroundingPI 的配对实验研究</p>
               <div class="research-foot">
                 <span class="research-stack" lang="en">Python · PyTorch · GroundingPI · VLM · Google Colab</span>
-                <span class="research-note">研究仓库暂不公开</span>
+                <span class="research-note" data-i18n="resPrivate">研究仓库暂不公开</span>
               </div>
             </article>
 
@@ -221,12 +222,12 @@
                 </div>
                 <div class="project-body">
                   <div class="project-head">
-                    <h3>双车协同实验</h3>
-                    <span class="badge badge-subtle">工程实践</span>
+                    <h3 data-i18n="p2Title">双车协同实验</h3>
+                    <span class="badge badge-subtle" data-i18n="p2Status">工程实践</span>
                   </div>
                   <p class="project-en" lang="en">Dual-Robot Cooperative System</p>
-                  <small>机器人与自动控制 · ROS · Ubuntu · Gazebo · Python · 计算机视觉 · 运动控制</small>
-                  <p>围绕移动机器人的协同控制、环境感知与自主任务执行开展实验，涉及从仿真验证到实车部署的完整开发过程。</p>
+                  <small data-i18n="p2Meta">机器人与自动控制 · ROS · Ubuntu · Gazebo · Python · 计算机视觉 · 运动控制</small>
+                  <p data-i18n="p2Desc">围绕移动机器人的协同控制、环境感知与自主任务执行开展实验，涉及从仿真验证到实车部署的完整开发过程。</p>
                 </div>
               </article>
 
@@ -238,11 +239,11 @@
                 <div class="project-body">
                   <div class="project-head">
                     <h3>QuotaBar</h3>
-                    <span class="badge badge-subtle">持续迭代</span>
+                    <span class="badge badge-subtle" data-i18n="p3Status">持续迭代</span>
                     <span class="ext-arrow" aria-hidden="true">↗</span>
                   </div>
-                  <small>macOS 应用 · Swift</small>
-                  <p>面向 AI 工具使用者的 macOS 菜单栏用量监控工具，降低查看 AI 使用额度与 Token 消耗的操作成本；后续将持续完善实时 Token 消耗速率与累计用量体验。</p>
+                  <small data-i18n="p3Meta">macOS 应用 · Swift</small>
+                  <p data-i18n="p3Desc">面向 AI 工具使用者的 macOS 菜单栏用量监控工具，降低查看 AI 使用额度与 Token 消耗的操作成本；后续将持续完善实时 Token 消耗速率与累计用量体验。</p>
                 </div>
               </a>
 
@@ -254,11 +255,11 @@
                 </div>
                 <div class="project-body">
                   <div class="project-head">
-                    <h3>映位相机</h3>
-                    <span class="badge">发布筹备中</span>
+                    <h3 data-i18n="p4Title">映位相机</h3>
+                    <span class="badge" data-i18n="p4Status">发布筹备中</span>
                   </div>
-                  <small>iOS 应用 · Swift · 本地运行</small>
-                  <p>独立开发的 iOS 相机应用，采用无需自有后端的本地运行设计。导入参考图叠加在取景器上，对齐角度后再拍下眼前的变化。</p>
+                  <small data-i18n="p4Meta">iOS 应用 · Swift · 本地运行</small>
+                  <p data-i18n="p4Desc">独立开发的 iOS 相机应用，采用无需自有后端的本地运行设计。导入参考图叠加在取景器上，对齐角度后再拍下眼前的变化。</p>
                 </div>
               </article>
 
@@ -279,10 +280,10 @@
                 <div class="project-body">
                   <div class="project-head">
                     <h3>WipeKeys</h3>
-                    <span class="badge badge-subtle">持续迭代</span>
+                    <span class="badge badge-subtle" data-i18n="p5Status">持续迭代</span>
                   </div>
-                  <small>macOS 应用 · Swift · macOS</small>
-                  <p>为 Mac 用户设计的键盘清洁辅助工具，通过按键识别与可视化反馈，帮助用户清洁键盘并检查遗漏的按键。</p>
+                  <small data-i18n="p5Meta">macOS 应用 · Swift · macOS</small>
+                  <p data-i18n="p5Desc">为 Mac 用户设计的键盘清洁辅助工具，通过按键识别与可视化反馈，帮助用户清洁键盘并检查遗漏的按键。</p>
                 </div>
               </article>
 
@@ -303,11 +304,11 @@
                 </div>
                 <div class="project-body">
                   <div class="project-head">
-                    <h3>信号与线性系统仿真</h3>
+                    <h3 data-i18n="p6Title">信号与线性系统仿真</h3>
                     <span class="ext-arrow" aria-hidden="true">↗</span>
                   </div>
-                  <small>专业学习 · Python · 交互式仿真</small>
-                  <p>按吴大正教材章节编排交互实验，动手调整信号参数，直观观察卷积、频谱与系统响应。</p>
+                  <small data-i18n="p6Meta">专业学习 · Python · 交互式仿真</small>
+                  <p data-i18n="p6Desc">按吴大正教材章节编排交互实验，动手调整信号参数，直观观察卷积、频谱与系统响应。</p>
                 </div>
               </a>
             </div>
@@ -319,33 +320,33 @@
         <div class="experience-grid">
           <div class="experience-aside">
             <p class="eyebrow" lang="en">03 / EXPERIENCE</p>
-            <h2 id="experience-title">个人经历</h2>
-            <p class="projects-lead">从移动机器人开发到视觉感知研究，从工程实践到独立开发，在不断解决实际问题的过程中，逐渐明确自己的技术兴趣与研究方向。</p>
+            <h2 id="experience-title" data-i18n="expTitle">个人经历</h2>
+            <p class="projects-lead" data-i18n="expLead">从移动机器人开发到视觉感知研究，从工程实践到独立开发，在不断解决实际问题的过程中，逐渐明确自己的技术兴趣与研究方向。</p>
 
             <div class="exp-metrics" aria-label="阶段性成果">
               <p class="metrics-eyebrow" lang="en">MILESTONES</p>
               <div class="metrics-top">
                 <div class="metric">
                   <span class="metric-num" lang="en">29</span>
-                  <span class="metric-label">项竞赛获奖</span>
+                  <span class="metric-label" data-i18n="mAwards">项竞赛获奖</span>
                 </div>
                 <div class="metric">
                   <span class="metric-num" lang="en">04</span>
-                  <span class="metric-label">全国总决赛一等奖</span>
+                  <span class="metric-label" data-i18n="mFirst">全国总决赛一等奖</span>
                 </div>
               </div>
               <div class="metrics-sub">
                 <div class="metric">
                   <span class="metric-num" lang="en">01</span>
-                  <span class="metric-label">国际期刊论文</span>
+                  <span class="metric-label" data-i18n="mPaper">国际期刊论文</span>
                 </div>
                 <div class="metric">
                   <span class="metric-num" lang="en">01</span>
-                  <span class="metric-label">软件著作权</span>
+                  <span class="metric-label" data-i18n="mSoft">软件著作权</span>
                 </div>
                 <div class="metric">
                   <span class="metric-num" lang="en">03</span>
-                  <span class="metric-label">专利申请受理</span>
+                  <span class="metric-label" data-i18n="mPatent">专利申请受理</span>
                 </div>
               </div>
             </div>
@@ -355,11 +356,11 @@
             <li class="timeline-item">
               <span class="timeline-year" lang="en">2024</span>
               <div class="timeline-body">
-                <h3 class="timeline-title">工程实践的起点</h3>
-                <p class="timeline-text">进入大学后开始接触机器人与人工智能技术，参与无人车视觉巡航系统的开发与竞赛实践，逐步积累编程、机器人控制与软硬件联调经验。</p>
+                <h3 class="timeline-title" data-i18n="e24Title">工程实践的起点</h3>
+                <p class="timeline-text" data-i18n="e24Text">进入大学后开始接触机器人与人工智能技术，参与无人车视觉巡航系统的开发与竞赛实践，逐步积累编程、机器人控制与软硬件联调经验。</p>
                 <ul class="honor-list">
-                  <li><span class="honor-tier">省三等奖</span><span>第六届全球校园人工智能算法精英大赛（湖北赛区）</span></li>
-                  <li><span class="honor-tier">国三等奖</span><span>第六届国际青年人工智能大赛主赛道总决赛</span></li>
+                  <li><span class="honor-tier" data-i18n="e24a1t">省三等奖</span><span data-i18n="e24a1">第六届全球校园人工智能算法精英大赛（湖北赛区）</span></li>
+                  <li><span class="honor-tier" data-i18n="e24a2t">国三等奖</span><span data-i18n="e24a2">第六届国际青年人工智能大赛主赛道总决赛</span></li>
                 </ul>
               </div>
             </li>
@@ -367,24 +368,24 @@
             <li class="timeline-item">
               <span class="timeline-year" lang="en">2025</span>
               <div class="timeline-body">
-                <h3 class="timeline-title">机器人系统突破与初步科研</h3>
-                <p class="timeline-text">深入移动机器人、机器视觉与自主控制领域，参与自主巡航、目标射击、无人车任务执行及人形机器人相关项目，在持续的系统优化中取得阶段性成果。</p>
+                <h3 class="timeline-title" data-i18n="e25Title">机器人系统突破与初步科研</h3>
+                <p class="timeline-text" data-i18n="e25Text">深入移动机器人、机器视觉与自主控制领域，参与自主巡航、目标射击、无人车任务执行及人形机器人相关项目，在持续的系统优化中取得阶段性成果。</p>
                 <ul class="honor-list">
-                  <li><span class="honor-tier is-gold">全国一等奖 ×2</span><span>第二十七届中国机器人及人工智能大赛（自主巡航 / 目标射击）</span></li>
-                  <li><span class="honor-tier is-gold">全国一等奖</span><span>第七届全球校园人工智能算法精英大赛（无人车任务挑战赛）</span></li>
+                  <li><span class="honor-tier is-gold" data-i18n="e25a1t">全国一等奖 ×2</span><span data-i18n="e25a1">第二十七届中国机器人及人工智能大赛（自主巡航 / 目标射击）</span></li>
+                  <li><span class="honor-tier is-gold" data-i18n="e25a2t">全国一等奖</span><span data-i18n="e25a2">第七届全球校园人工智能算法精英大赛（无人车任务挑战赛）</span></li>
                 </ul>
                 <details class="more-honors">
-                  <summary>其余 4 项全国 / 国际级二等奖</summary>
+                  <summary data-i18n="e25More">其余 4 项全国 / 国际级二等奖</summary>
                   <ul class="honor-list">
-                    <li><span class="honor-tier">全国二等奖</span><span>第二十七届中国机器人及人工智能大赛（Aelos 机器人挑战赛）</span></li>
-                    <li><span class="honor-tier">全国二等奖 ×2</span><span>第七届全球校园人工智能算法精英大赛（无人车视觉巡航 / 人形机器人协作）</span></li>
-                    <li><span class="honor-tier">二等奖</span><span>一带一路暨金砖国家技能发展与技术创新大赛（智能制造工程）</span></li>
+                    <li><span class="honor-tier" data-i18n="e25b1t">全国二等奖</span><span data-i18n="e25b1">第二十七届中国机器人及人工智能大赛（Aelos 机器人挑战赛）</span></li>
+                    <li><span class="honor-tier" data-i18n="e25b2t">全国二等奖 ×2</span><span data-i18n="e25b2">第七届全球校园人工智能算法精英大赛（无人车视觉巡航 / 人形机器人协作）</span></li>
+                    <li><span class="honor-tier" data-i18n="e25b3t">二等奖</span><span data-i18n="e25b3">一带一路暨金砖国家技能发展与技术创新大赛（智能制造工程）</span></li>
                   </ul>
                 </details>
                 <div class="pub-cite">
                   <p class="pub-meta" lang="en">PUBLICATION · SYMMETRY · 4TH AUTHOR</p>
                   <p class="pub-title" lang="en"><em>ASPCCNet: A Lightweight Pavement Crack Classification Network Based on Augmented ShuffleNet</em></p>
-                  <p class="pub-desc">参与计算机视觉与轻量化神经网络研究，涉及路面裂缝分类与轻量化网络结构设计。</p>
+                  <p class="pub-desc" data-i18n="pubDesc">参与计算机视觉与轻量化神经网络研究，涉及路面裂缝分类与轻量化网络结构设计。</p>
                 </div>
               </div>
             </li>
@@ -392,22 +393,22 @@
             <li class="timeline-item">
               <span class="timeline-year" lang="en">2026</span>
               <div class="timeline-body">
-                <h3 class="timeline-title">工程延伸、独立开发与组织建设</h3>
-                <p class="timeline-text">继续参与机器人与智能制造技术实践，拓展嵌入式计算平台、多模态控制及智能装备领域的工程经验。</p>
+                <h3 class="timeline-title" data-i18n="e26Title">工程延伸、独立开发与组织建设</h3>
+                <p class="timeline-text" data-i18n="e26Text1">继续参与机器人与智能制造技术实践，拓展嵌入式计算平台、多模态控制及智能装备领域的工程经验。</p>
                 <ul class="honor-list">
-                  <li><span class="honor-tier is-gold">全国一等奖</span><span>第二十八届中国机器人及人工智能大赛（Aelos 机器人挑战赛 · 树莓派版本）</span></li>
-                  <li><span class="honor-tier">全国二等奖</span><span>iCAN 大学生创新创业大赛“菲尼克斯杯”智能制造多模态控制挑战赛</span></li>
-                  <li><span class="honor-tier">全国三等奖</span><span>第二十八届中国机器人及人工智能大赛（自主巡航）</span></li>
+                  <li><span class="honor-tier is-gold" data-i18n="e26a1t">全国一等奖</span><span data-i18n="e26a1">第二十八届中国机器人及人工智能大赛（Aelos 机器人挑战赛 · 树莓派版本）</span></li>
+                  <li><span class="honor-tier" data-i18n="e26a2t">全国二等奖</span><span data-i18n="e26a2">iCAN 大学生创新创业大赛“菲尼克斯杯”智能制造多模态控制挑战赛</span></li>
+                  <li><span class="honor-tier" data-i18n="e26a3t">全国三等奖</span><span data-i18n="e26a3">第二十八届中国机器人及人工智能大赛（自主巡航）</span></li>
                 </ul>
-                <p class="timeline-text timeline-gap">开展 macOS 与 iOS 应用的独立开发，探索从需求发现、产品设计到发布的完整流程，陆续推进 WipeKeys、映位相机、QuotaBar 等项目；同时担任人工智能与自动化协会会长，组织技术培训、成员考核与机器人工程实践，推动成员从基础编程走向实际项目。</p>
+                <p class="timeline-text timeline-gap" data-i18n="e26Text2">开展 macOS 与 iOS 应用的独立开发，探索从需求发现、产品设计到发布的完整流程，陆续推进 WipeKeys、映位相机、QuotaBar 等项目；同时担任人工智能与自动化协会会长，组织技术培训、成员考核与机器人工程实践，推动成员从基础编程走向实际项目。</p>
               </div>
             </li>
 
             <li class="timeline-item is-current">
-              <span class="timeline-year">目前</span>
+              <span class="timeline-year" data-i18n="eNowYear">目前</span>
               <div class="timeline-body">
-                <h3 class="timeline-title">模式识别与视觉感知</h3>
-                <p class="timeline-text">聚焦模式识别、计算机视觉与视觉语言模型，围绕复杂场景中小目标视觉定位问题开展研究，探索自适应裁剪、空间语义理解与精细化定位策略，期待进一步理解人工智能感知现实世界的底层机制。</p>
+                <h3 class="timeline-title" data-i18n="eNowTitle">模式识别与视觉感知</h3>
+                <p class="timeline-text" data-i18n="eNowText">聚焦模式识别、计算机视觉与视觉语言模型，围绕复杂场景中小目标视觉定位问题开展研究，探索自适应裁剪、空间语义理解与精细化定位策略，期待进一步理解人工智能感知现实世界的底层机制。</p>
               </div>
             </li>
           </ol>
@@ -418,19 +419,43 @@
         <div class="section-head">
           <div class="section-intro">
             <p class="eyebrow" lang="en">04 / ARCHIVE</p>
-            <h2 id="index-title">摄影集 <small id="total" lang="en"></small></h2>
-            <p class="archive-note">摄影不仅是记录生活的方式，也是观察世界的一种方式。</p>
+            <h2 id="index-title"><span data-i18n="archiveTitle">摄影集</span> <small id="total" lang="en"></small></h2>
+            <p class="archive-note" data-i18n="archiveNote">摄影不仅是记录生活的方式，也是观察世界的一种方式。</p>
           </div>
           <div id="filters" aria-label="按系列查看" role="group"></div>
         </div>
         <div class="grid" id="grid"></div>
       </section>
 
+      <section class="visitors wrap reveal" id="visitors" aria-labelledby="visitors-title">
+        <div class="visitors-inner">
+          <div class="visitors-copy">
+            <p class="eyebrow" lang="en">GLOBE / FOOTPRINT</p>
+            <h2 id="visitors-title" data-i18n="visTitle">访客地球</h2>
+            <p class="visitors-desc" data-i18n="visDesc">拖动球体自由旋转。标记出发地（湖北黄冈）与你当前的访问时区。</p>
+            <div class="visitors-meta">
+              <div class="vmeta-row">
+                <span class="vmeta-key" data-i18n="visHomeKey">出发地</span>
+                <span class="vmeta-val" data-i18n="visHomeVal">湖北黄冈 · 30.45°N, 114.87°E</span>
+              </div>
+              <div class="vmeta-row">
+                <span class="vmeta-key" data-i18n="visNowKey">当前访问</span>
+                <span class="vmeta-val" id="visitor-tz" lang="en">Local Timezone</span>
+              </div>
+            </div>
+          </div>
+          <div class="globe-wrap" id="visitor-globe-slot">
+            <!-- 如需接入 MapMyVisitors 全球跨访客统计，可将下方 canvas 替换为官方提供的 <script id="mapmyvisitors" src="//mapmyvisitors.com/globe.js?d=YOUR_ID"></script> -->
+            <canvas id="visitor-globe" width="220" height="220" aria-label="交互式 3D 访客地球"></canvas>
+          </div>
+        </div>
+      </section>
+
       <footer class="wrap">
         <span class="copyright">© Shiyu Chen · RoketrP</span>
         <div class="footer-actions">
-          <button id="replay" type="button">重看开场 ↗</button>
-          <a href="#top">返回摄影墙 ↑</a>
+          <button id="replay" type="button" data-i18n="replay">重看开场 ↗</button>
+          <a href="#top" data-i18n="backTop">返回摄影墙 ↑</a>
         </div>
       </footer>
     </div>
@@ -444,7 +469,7 @@
           <span class="viewer-dot" aria-hidden="true">·</span>
           <span id="viewer-series"></span>
         </div>
-        <button id="close" type="button" aria-label="关闭大图">关闭 ×</button>
+        <button id="close" type="button" aria-label="关闭大图" data-i18n="closeBtn">关闭 ×</button>
       </div>
       <div class="viewer-stage" id="viewer-stage">
         <img id="viewer-img" alt="">

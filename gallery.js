@@ -34,7 +34,6 @@ const samples = [
 }));
 
 // Exact pixel dimensions for zero-CLS balanced masonry & orientation-matched exhibit lanes.
-// Newly added future photos automatically work with a graceful default ratio.
 const PHOTO_DIMS = {
   "photos/胶片/01-暮色残影.webp": [2200, 1459],
   "photos/胶片/02-林间栈道.webp": [1458, 2200],
@@ -57,6 +56,139 @@ const PHOTO_DIMS = {
   "photos/草木/03-叶隙微光.webp": [640, 427]
 };
 
+const SERIES_EN = {
+  "胶片": "Film",
+  "城景": "Urban",
+  "山海": "Sea & Hills",
+  "草木": "Flora",
+  "个人摄影": "Personal",
+  "山野": "Mountains",
+  "水岸": "Waters",
+  "城市": "City",
+  "生灵": "Wildlife"
+};
+
+const TITLE_EN = {
+  "暮色残影": "Dusk Afterimage",
+  "林间栈道": "Forest Boardwalk",
+  "门前纳凉": "Courtyard Shade",
+  "花间余光": "Poppy Light Leak",
+  "窗中摩天轮": "Porthole Wheel",
+  "维港长椅": "Harbour Bench",
+  "祈年殿一隅": "Temple Eaves",
+  "穿桥列车": "Bridge & Train",
+  "晴空与藤": "Vine & Sky",
+  "碧海航迹": "Turquoise Wake",
+  "暮色海鸥": "Sunset Gulls",
+  "碎金水面": "Gilded Ripples",
+  "湖畔空椅": "Lakeside Bench",
+  "芦苇与远山": "Reeds & Hills",
+  "林海公路": "Pine Highway",
+  "云端日出": "Wing Sunrise",
+  "秋枫仰望": "Autumn Canopy",
+  "新绿光斑": "Spring Bokeh",
+  "叶隙微光": "Leaf Light",
+  "无题": "Untitled"
+};
+
+const I18N_EN = {
+  skip: "Skip to bio",
+  skipOpening: "Skip ↗",
+  navAbout: "About",
+  navWorks: "Works",
+  navExp: "Experience",
+  navArchive: "Archive",
+  shuffle: "Shuffle",
+  downLabel: "About & Works",
+  interests: 'Pattern Recognition <span aria-hidden="true">/</span> Computer Vision <span aria-hidden="true">/</span> Vision-Language Models',
+  roles: "Undergraduate · President, AI & Automation Association · Independent Developer",
+  bio1: "I am an undergraduate majoring in Electrical Engineering and Automation at Huanggang Normal University, where I serve as President of the AI & Automation Association.",
+  bio2: "My primary research interests lie in <strong>pattern recognition and computer vision</strong>—exploring how artificial intelligence perceives, understands, and describes the physical world. I am currently investigating small-object visual grounding in complex scenes, examining model architectures, empirical behaviors, and algorithmic mechanisms toward more reliable visual localization.",
+  bio3: "Beyond research, I build robotic systems and independently develop macOS and iOS applications. I enjoy turning ideas into working software and capturing quiet, observant moments through photography.",
+  colSchoolKey: "University",
+  colSchoolVal: "Huanggang Normal University",
+  colMajorKey: "Major",
+  colMajorVal: "Electrical Engineering & Automation",
+  colFocusKey: "Focus",
+  colDevKey: "Dev",
+  colGearKey: "Gear",
+  colArchiveKey: "Archive",
+  worksTitle: "Research & Works",
+  worksLead: "Undergraduate research in pattern recognition and visual grounding, alongside hands-on robotics systems, independent Apple apps, and interactive simulations.",
+  resTitle: "Fine-grained Visual Grounding for Small Objects",
+  resStatus: "In Progress",
+  resMeta: "Undergraduate Research · Pattern Recognition · Computer Vision · VLM",
+  resDesc: "Built on GroundingPI, this study investigates visual grounding for small objects in complex scenes—exploring local cropping, multi-scale inference, and adaptive fine-grained localization to analyze how spatial context shapes grounding accuracy.",
+  resTopic: "<span>Current Topic</span>When Does Local Cropping Help Aerial Small-Object Grounding? A Paired Experimental Study on GroundingPI",
+  resPrivate: "Repository Private",
+  p2Title: "Dual-Robot Cooperative System",
+  p2Status: "Engineering",
+  p2Meta: "Robotics & Control · ROS · Ubuntu · Gazebo · Python · Computer Vision · Motion Control",
+  p2Desc: "Experimental work on multi-robot cooperative control, environmental perception, and autonomous task execution—spanning simulation validation to physical robot deployment.",
+  p3Status: "Active",
+  p3Meta: "macOS App · Swift",
+  p3Desc: "A macOS menu bar utility for AI tool users that reduces the friction of tracking usage quotas and token consumption, with ongoing work on real-time token rates and cumulative tracking.",
+  p4Title: "Yingwei Camera",
+  p4Status: "Coming Soon",
+  p4Meta: "iOS App · Swift · On-Device",
+  p4Desc: "An independently developed iOS camera app designed to run entirely on-device without a backend. Overlay a reference photograph on the viewfinder to align angles and capture changes over time.",
+  p5Status: "Active",
+  p5Meta: "macOS App · Swift",
+  p5Desc: "A keyboard cleaning companion for Mac that uses keystroke detection and visual feedback to help clean every key without missing a spot.",
+  p6Title: "Signals & Linear Systems Simulator",
+  p6Meta: "Coursework · Python · Interactive Simulation",
+  p6Desc: "Interactive experiments organized along Wu Dazheng's textbook chapters—adjust signal parameters live to inspect convolution, spectra, and system responses.",
+  expTitle: "Experience",
+  expLead: "From mobile robotics to visual perception research, and from engineering practice to independent software—clarifying my direction by solving real problems.",
+  mAwards: "Competition Awards",
+  mFirst: "National 1st Prizes",
+  mPaper: "Journal Paper",
+  mSoft: "Software Copyright",
+  mPatent: "Patents Filed",
+  e24Title: "Starting in Robotics Engineering",
+  e24Text: "Began exploring robotics and AI after entering university, contributing to vision-guided unmanned vehicle navigation systems and building foundational experience in programming, robot control, and hardware-software integration.",
+  e24a1t: "Provincial 3rd",
+  e24a1: "6th Global Campus AI Algorithm Elite Competition (Hubei Division)",
+  e24a2t: "National 3rd",
+  e24a2: "6th International Youth AI Competition — Main Track Finals",
+  e25Title: "Robotics Breakthroughs & First Research",
+  e25Text: "Delved deeper into mobile robotics, machine vision, and autonomous control across autonomous navigation, target shooting, unmanned vehicle task execution, and humanoid robot projects.",
+  e25a1t: "National 1st ×2",
+  e25a1: "27th China Robotics & AI Competition Finals (Autonomous Navigation / Target Shooting)",
+  e25a2t: "National 1st",
+  e25a2: "7th Global Campus AI Algorithm Elite Competition Finals (Unmanned Vehicle Task Challenge)",
+  e25More: "4 additional National / International 2nd Prizes",
+  e25b1t: "National 2nd",
+  e25b1: "27th China Robotics & AI Competition Finals (Aelos Robot Challenge)",
+  e25b2t: "National 2nd ×2",
+  e25b2: "7th Global Campus AI Algorithm Elite Competition Finals (Vision Navigation / Humanoid Cooperation)",
+  e25b3t: "2nd Prize",
+  e25b3: "BRICS & Belt and Road Skills Development Competition (Intelligent Manufacturing)",
+  pubDesc: "Contributed to computer vision and lightweight neural network research, focusing on pavement crack classification and compact network design.",
+  e26Title: "Expanded Engineering, Indie Apps & Leadership",
+  e26Text1: "Extended engineering work across embedded computing platforms, multimodal control, and intelligent equipment.",
+  e26a1t: "National 1st",
+  e26a1: "28th China Robotics & AI Competition Finals (Aelos Robot Challenge · Raspberry Pi)",
+  e26a2t: "National 2nd",
+  e26a2: "iCAN Innovation Competition — Phoenix Cup Multimodal Control Challenge Finals",
+  e26a3t: "National 3rd",
+  e26a3: "28th China Robotics & AI Competition Finals (Autonomous Navigation)",
+  e26Text2: "Launched independent macOS and iOS app development across WipeKeys, Yingwei Camera, and QuotaBar; serving as President of the AI & Automation Association to lead technical workshops, member evaluations, and hands-on robotics projects.",
+  eNowYear: "NOW",
+  eNowTitle: "Pattern Recognition & Visual Perception",
+  eNowText: "Focusing on pattern recognition, computer vision, and vision-language models—studying small-object visual grounding in complex scenes via adaptive cropping, spatial semantics, and fine-grained localization.",
+  archiveTitle: "Photography",
+  archiveNote: "Photography is not only a way to document life, but a way of observing the world.",
+  visTitle: "Visitor Globe",
+  visDesc: "Drag to rotate. Marking home base (Huanggang, CN) and your current viewing timezone.",
+  visHomeKey: "Home",
+  visHomeVal: "Huanggang, CN · 30.45°N, 114.87°E",
+  visNowKey: "Current",
+  replay: "Replay Intro ↗",
+  backTop: "Back to Wall ↑",
+  closeBtn: "Close ×"
+};
+
 const KNOWN_THUMBS = new Set(Object.keys(PHOTO_DIMS));
 const SERIES_ORDER = ["胶片", "城景", "山海", "草木"];
 const CAMERA_NAME_RE = /^(?:IMG|DSC|DSCF|PXL|MVIMG|R|L|P|DJI)[-_ ]?\d+(?:[ _-]\d+)?$|^\d{6,}(?:[ _-]\d+)?$|^[0-9a-f]{16,}(?:[ _-]\d+)?$/i;
@@ -65,12 +197,24 @@ const byId = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const viewer = byId("viewer");
 
+let currentLang = "zh";
+const zhCacheText = new Map();
+const zhCacheHtml = new Map();
+
 let album = [];
 let selection = [];
 let activeSeries = null;
 let currentGridCols = 0;
 let viewerIndex = 0;
 let viewerList = [];
+
+function tTitle(title) {
+  return currentLang === "en" ? (TITLE_EN[title] || title) : title;
+}
+
+function tSeries(series) {
+  return currentLang === "en" ? (SERIES_EN[series] || series) : series;
+}
 
 function encodePath(path) {
   return path.split("/").map(encodeURIComponent).join("/");
@@ -114,9 +258,9 @@ function credit(photo, target) {
     link.href = photo.source;
     link.target = "_blank";
     link.rel = "noreferrer";
-    target.append("样片摄影 · ", link);
+    target.append(currentLang === "en" ? "Sample Photo · " : "样片摄影 · ", link);
   } else {
-    target.textContent = "摄影 · " + photo.author;
+    target.textContent = (currentLang === "en" ? "Photo · " : "摄影 · ") + photo.author;
   }
 }
 
@@ -160,12 +304,13 @@ function wallTile(photo, height, duplicate) {
   const tile = element("button", "tile");
   tile.type = "button";
   tile.style.setProperty("--tile-h", height + "px");
-  tile.setAttribute("aria-label", "查看大图：" + photo.title);
+  const displayTitle = tTitle(photo.title);
+  tile.setAttribute("aria-label", (currentLang === "en" ? "View full image: " : "查看大图：") + displayTitle);
   if (duplicate) tile.tabIndex = -1;
 
   const img = document.createElement("img");
   img.src = photo.thumb || photo.src;
-  img.alt = photo.alt;
+  img.alt = tSeries(photo.series) + " · " + displayTitle;
   img.draggable = false;
   img.decoding = "async";
   tile.append(img);
@@ -174,7 +319,7 @@ function wallTile(photo, height, duplicate) {
   meta.setAttribute("aria-hidden", "true");
   meta.append(
     element("span", "tile-num", pad(album.indexOf(photo) + 1)),
-    element("span", "", photo.title)
+    element("span", "", displayTitle)
   );
   tile.append(meta);
 
@@ -189,7 +334,6 @@ function renderWall() {
   if (!width || !height) return;
 
   const still = album.length <= 3;
-  // 4 balanced columns on wide desktop (2 landscape + 2 portrait) minimizes repetition while matching framing.
   const columns = still ? album.length : width < 640 ? 2 : width < 980 ? 3 : 4;
   const laneKinds = Array.from({ length: columns }, (_, i) => (i % 2 === 1 ? "tall" : "wide"));
   const weights = laneKinds.map(kind => still ? 1 : kind === "tall" ? 0.82 : 1.18);
@@ -263,8 +407,22 @@ function renderWall() {
 function syncMotion() {
   wall.dataset.paused = String(paused);
   const btn = byId("motion");
-  btn.textContent = wall.classList.contains("still") ? "静态" : paused ? "播放" : "暂停";
+  if (currentLang === "en") {
+    btn.textContent = wall.classList.contains("still") ? "Still" : paused ? "Play" : "Pause";
+  } else {
+    btn.textContent = wall.classList.contains("still") ? "静态" : paused ? "播放" : "暂停";
+  }
   btn.setAttribute("aria-pressed", String(paused));
+}
+
+function syncWallInfo() {
+  if (!album.length) return;
+  const isSamples = album === samples;
+  if (currentLang === "en") {
+    byId("wall-info").textContent = (isSamples ? "Samples" : "All Works") + " · " + album.length + " ↗";
+  } else {
+    byId("wall-info").textContent = (isSamples ? "样片选集" : "全部作品") + " · " + album.length + " 张 ↗";
+  }
 }
 
 byId("motion").onclick = () => { paused = !paused; syncMotion(); };
@@ -303,6 +461,7 @@ const siteHeader = byId("site-header");
 const exhibitSection = byId("exhibit");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 let headerOnPaper = false;
+let redrawGlobe = null;
 
 function syncThemeColor() {
   if (!themeColorMeta) return;
@@ -322,8 +481,14 @@ function setTheme(theme) {
   }
   syncThemeColor();
   for (const button of document.querySelectorAll(".theme")) {
-    button.setAttribute("aria-label", theme === "dark" ? "切换到浅色纸本主题" : "切换到深色暗房主题");
+    button.setAttribute(
+      "aria-label",
+      currentLang === "en"
+        ? (theme === "dark" ? "Switch to light paper theme" : "Switch to darkroom theme")
+        : (theme === "dark" ? "切换到浅色纸本主题" : "切换到深色暗房主题")
+    );
   }
+  if (redrawGlobe) redrawGlobe();
 }
 
 let savedTheme;
@@ -344,6 +509,57 @@ if (siteHeader && exhibitSection) {
     siteHeader.classList.toggle("is-paper", headerOnPaper);
     syncThemeColor();
   }, { rootMargin: "-62px 0px 0px 0px", threshold: 0 }).observe(exhibitSection);
+}
+
+/* ==================== BILINGUAL TOGGLE (ZH / EN) ==================== */
+function cacheDefaultZh() {
+  if (zhCacheText.size || zhCacheHtml.size) return;
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    zhCacheText.set(el, el.textContent);
+  }
+  for (const el of document.querySelectorAll("[data-i18n-html]")) {
+    zhCacheHtml.set(el, el.innerHTML);
+  }
+}
+
+function setLang(lang) {
+  cacheDefaultZh();
+  currentLang = lang === "en" ? "en" : "zh";
+  document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+  document.title = currentLang === "en" ? "Shiyu Chen · Homepage & Photography" : "Shiyu Chen · 个人主页与摄影集";
+
+  for (const [el, zhVal] of zhCacheText.entries()) {
+    const key = el.dataset.i18n;
+    el.textContent = currentLang === "en" ? (I18N_EN[key] ?? zhVal) : zhVal;
+  }
+  for (const [el, zhHtml] of zhCacheHtml.entries()) {
+    const key = el.dataset.i18nHtml;
+    el.innerHTML = currentLang === "en" ? (I18N_EN[key] ?? zhHtml) : zhHtml;
+  }
+
+  const toggle = byId("lang-toggle");
+  if (toggle) {
+    toggle.textContent = currentLang === "en" ? "中" : "EN";
+    toggle.setAttribute("aria-label", currentLang === "en" ? "切换到中文" : "Switch to English");
+  }
+
+  syncMotion();
+  syncWallInfo();
+  if (album.length) {
+    renderWall();
+    buildFilters();
+    renderGrid(activeSeries);
+    if (viewer.open) showInViewer(viewerIndex);
+  }
+}
+
+const langToggle = byId("lang-toggle");
+if (langToggle) {
+  langToggle.onclick = () => {
+    const next = currentLang === "en" ? "zh" : "en";
+    setLang(next);
+    try { localStorage.setItem("site-lang", next); } catch {}
+  };
 }
 
 /* ==================== OPENING CURTAIN ==================== */
@@ -441,7 +657,9 @@ function renderGrid(series) {
   selection.forEach((photo, index) => {
     const card = element("button", "card");
     card.type = "button";
-    card.setAttribute("aria-label", "查看大图：" + photo.title);
+    const displayTitle = tTitle(photo.title);
+    const displaySeries = tSeries(photo.series);
+    card.setAttribute("aria-label", (currentLang === "en" ? "View full image: " : "查看大图：") + displayTitle);
 
     const thumb = element("span", "thumb");
     if (photo.w && photo.h) {
@@ -452,20 +670,19 @@ function renderGrid(series) {
     img.loading = "lazy";
     img.decoding = "async";
     img.src = photo.thumb || photo.src;
-    img.alt = photo.alt;
+    img.alt = displaySeries + " · " + displayTitle;
     thumb.append(img);
 
     const caption = element("span", "card-caption");
     caption.append(
       element("span", "card-id", pad(album.indexOf(photo) + 1)),
-      element("span", "card-title", photo.title),
-      element("span", "card-series", photo.series)
+      element("span", "card-title", displayTitle),
+      element("span", "card-series", displaySeries)
     );
 
     card.append(thumb, caption);
     card.onclick = () => openViewer(selection, index);
 
-    // Place into the currently shortest column for an even book-like bottom edge
     let targetCol = 0;
     for (let c = 1; c < cols; c++) {
       if (colHeights[c] < colHeights[targetCol]) targetCol = c;
@@ -500,9 +717,10 @@ function buildFilters() {
   if (groups.length < 2) return;
 
   for (const series of [null, ...groups]) {
-    const button = element("button", "", series ?? "全部");
+    const label = series === null ? (currentLang === "en" ? "All" : "全部") : tSeries(series);
+    const button = element("button", "", label);
     button.type = "button";
-    button.setAttribute("aria-pressed", String(series === null));
+    button.setAttribute("aria-pressed", String(series === activeSeries));
     button.onclick = () => {
       for (const item of filters.children) item.setAttribute("aria-pressed", String(item === button));
       renderGrid(series);
@@ -524,7 +742,7 @@ function bindFeaturedPrint() {
   if (cap) {
     cap.textContent = preferred.path === "photos/胶片/02-林间栈道.webp"
       ? "SELECTED FRAME · 35MM MONOCHROME"
-      : "SELECTED FRAME · " + preferred.series;
+      : "SELECTED FRAME · " + tSeries(preferred.series).toUpperCase();
   }
   btn.onclick = () => openViewer(album, album.indexOf(preferred));
 }
@@ -543,15 +761,17 @@ function showInViewer(index) {
   viewerIndex = (index + viewerList.length) % viewerList.length;
   const photo = viewerList[viewerIndex];
   const img = byId("viewer-img");
+  const displayTitle = tTitle(photo.title);
+  const displaySeries = tSeries(photo.series);
   img.classList.add("is-loading");
   img.onload = () => img.classList.remove("is-loading");
   img.src = photo.src;
-  img.alt = photo.alt;
+  img.alt = displaySeries + " · " + displayTitle;
   if (img.complete) img.classList.remove("is-loading");
 
-  byId("viewer-title").textContent = photo.title;
+  byId("viewer-title").textContent = displayTitle;
   byId("viewer-count").textContent = pad(viewerIndex + 1) + " / " + pad(viewerList.length);
-  byId("viewer-series").textContent = photo.series;
+  byId("viewer-series").textContent = displaySeries;
   credit(photo, byId("viewer-credit"));
   preloadAdjacent(viewerIndex);
 }
@@ -595,6 +815,261 @@ stage.addEventListener("touchend", event => {
   startTouch = null;
 }, { passive: true });
 
+/* ==================== INTERACTIVE 3D VISITOR GLOBE ==================== */
+function initVisitorGlobe() {
+  const canvas = byId("visitor-globe");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const size = 220;
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
+  ctx.scale(dpr, dpr);
+
+  // Simplified real-world landmass polygons [lon, lat] for crisp dot-matrix globe
+  const LAND_POLYGONS = [
+    [[-166,64],[-140,69],[-115,69],[-92,62],[-80,52],[-66,46],[-75,35],[-81,25],[-97,25],[-106,20],[-88,13],[-84,10],[-94,15],[-110,24],[-117,32],[-124,42],[-130,54],[-152,60]],
+    [[-80,10],[-62,11],[-48,0],[-35,-6],[-38,-18],[-48,-28],[-58,-38],[-66,-52],[-72,-54],[-74,-40],[-71,-18],[-81,-5]],
+    [[-9,36],[-9,43],[0,49],[8,54],[14,55],[24,60],[32,68],[20,70],[8,61],[4,51],[-4,48],[-8,40]],
+    [[-6,50],[2,51],[0,58],[-6,57]],
+    [[-17,15],[-6,35],[10,37],[32,31],[43,12],[51,11],[40,-10],[32,-26],[20,-35],[12,-18],[8,4],[-8,5]],
+    [[28,41],[42,42],[56,66],[95,72],[136,70],[166,64],[152,54],[136,44],[122,40],[121,30],[114,22],[108,15],[102,10],[100,18],[92,22],[78,8],[67,24],[56,24],[45,14],[35,30]],
+    [[130,31],[136,34],[141,38],[144,44],[140,42],[135,36]],
+    [[114,-22],[122,-18],[132,-12],[143,-11],[153,-26],[148,-38],[136,-35],[115,-34]],
+    [[-52,60],[-42,60],[-20,72],[-30,82],[-60,78],[-56,68]]
+  ];
+
+  function pointInPoly(lon, lat, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1];
+      const xj = poly[j][0], yj = poly[j][1];
+      if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function toVec(latDeg, lonDeg) {
+    const lat = latDeg * Math.PI / 180;
+    const lon = lonDeg * Math.PI / 180;
+    return [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
+  }
+
+  // Sample spherical grid over continents
+  const dots = [];
+  for (let lat = -60; lat <= 78; lat += 5.5) {
+    const lonStep = Math.max(5.5, 5.5 / Math.max(0.28, Math.cos(lat * Math.PI / 180)));
+    for (let lon = -180; lon < 180; lon += lonStep) {
+      if (LAND_POLYGONS.some(poly => pointInPoly(lon, lat, poly))) {
+        dots.push(toVec(lat, lon));
+      }
+    }
+  }
+
+  const HOME = { lat: 30.45, lon: 114.87 }; // Huanggang, Hubei, CN
+  const TZ_COORDS = {
+    "Asia/Shanghai": [31.2, 121.5], "Asia/Chongqing": [29.6, 106.5], "Asia/Hong_Kong": [22.3, 114.2],
+    "Asia/Taipei": [25.0, 121.5], "Asia/Tokyo": [35.7, 139.7], "Asia/Seoul": [37.6, 127.0],
+    "Asia/Singapore": [1.3, 103.8], "Asia/Bangkok": [13.7, 100.5], "Asia/Kolkata": [28.6, 77.2],
+    "Asia/Dubai": [25.2, 55.3], "Europe/London": [51.5, -0.1], "Europe/Paris": [48.9, 2.3],
+    "Europe/Berlin": [52.5, 13.4], "Europe/Zurich": [47.4, 8.5], "Europe/Moscow": [55.8, 37.6],
+    "America/New_York": [40.7, -74.0], "America/Chicago": [41.9, -87.6], "America/Denver": [39.7, -105.0],
+    "America/Los_Angeles": [34.0, -118.2], "America/Toronto": [43.7, -79.4], "America/Sao_Paulo": [-23.5, -46.6],
+    "Australia/Sydney": [-33.9, 151.2], "Pacific/Auckland": [-36.8, 174.8]
+  };
+
+  let tz = "UTC";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch {}
+  const tzEl = byId("visitor-tz");
+  if (tzEl) tzEl.textContent = tz;
+
+  const visitorCoord = TZ_COORDS[tz] || [20, -(new Date().getTimezoneOffset() / 4)];
+  const homeVec = toVec(HOME.lat, HOME.lon);
+  const visVec = toVec(visitorCoord[0], visitorCoord[1]);
+  const distSq = (homeVec[0] - visVec[0]) ** 2 + (homeVec[1] - visVec[1]) ** 2 + (homeVec[2] - visVec[2]) ** 2;
+  const showArc = distSq > 0.04;
+
+  // Build interpolated great-circle arc between home and visitor when distinct
+  const arcPts = [];
+  if (showArc) {
+    const steps = 28;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const x = homeVec[0] * (1 - t) + visVec[0] * t;
+      const y = homeVec[1] * (1 - t) + visVec[1] * t;
+      const z = homeVec[2] * (1 - t) + visVec[2] * t;
+      const len = Math.hypot(x, y, z) || 1;
+      const lift = 1 + 0.14 * Math.sin(Math.PI * t);
+      arcPts.push([x / len * lift, y / len * lift, z / len * lift]);
+    }
+  }
+
+  // Start facing East Asia (Huanggang)
+  let rotY = -HOME.lon * Math.PI / 180;
+  let rotX = 0.34;
+  let velY = 0;
+  let dragging = false;
+  let lastX = 0;
+  let lastY = 0;
+  let visible = false;
+  let rafId = 0;
+
+  function project(v) {
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const x1 = v[0] * cosY + v[2] * sinY;
+    const z1 = -v[0] * sinY + v[2] * cosY;
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    const y2 = v[1] * cosX - z1 * sinX;
+    const z2 = v[1] * sinX + z1 * cosX;
+    const r = 92;
+    return [size / 2 + x1 * r, size / 2 - y2 * r, z2];
+  }
+
+  function draw(now) {
+    const styles = getComputedStyle(document.documentElement);
+    const ink = styles.getPropertyValue("--ink").trim() || "#1b1a18";
+    const accent = styles.getPropertyValue("--accent").trim() || "#8f4f2b";
+    const rule = styles.getPropertyValue("--rule").trim() || "#e2ddd3";
+
+    ctx.clearRect(0, 0, size, size);
+    const cx = size / 2, cy = size / 2, r = 92;
+
+    // Outer meridian rim
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = rule;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Subtle graticule rings
+    ctx.strokeStyle = rule;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 0.7;
+    for (const lat of [-30, 0, 30]) {
+      ctx.beginPath();
+      let started = false;
+      for (let lon = -180; lon <= 180; lon += 10) {
+        const [px, py, pz] = project(toVec(lat, lon));
+        if (pz > 0) {
+          if (!started) { ctx.moveTo(px, py); started = true; }
+          else ctx.lineTo(px, py);
+        } else {
+          started = false;
+        }
+      }
+      ctx.stroke();
+    }
+
+    // Landmass dot matrix
+    ctx.fillStyle = ink;
+    for (let i = 0; i < dots.length; i++) {
+      const [px, py, pz] = project(dots[i]);
+      if (pz < -0.15) continue;
+      const front = (pz + 0.15) / 1.15;
+      ctx.globalAlpha = 0.08 + front * 0.56;
+      ctx.beginPath();
+      ctx.arc(px, py, 0.7 + front * 0.85, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Great-circle arc when visitor is outside East China
+    if (showArc) {
+      ctx.beginPath();
+      let started = false;
+      for (const pt of arcPts) {
+        const [px, py, pz] = project(pt);
+        if (pz > -0.05) {
+          if (!started) { ctx.moveTo(px, py); started = true; }
+          else ctx.lineTo(px, py);
+        } else {
+          started = false;
+        }
+      }
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+
+    // Home marker (Huanggang) with gentle pulse
+    const [hx, hy, hz] = project(homeVec);
+    if (hz > -0.05) {
+      const pulse = reducedMotion.matches ? 0.5 : (Math.sin(now / 700) + 1) / 2;
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = 0.25 + (1 - pulse) * 0.45;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 4.5 + pulse * 5.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = 0.95;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Visitor marker if distinct
+    if (showArc) {
+      const [vx, vy, vz] = project(visVec);
+      if (vz > -0.05) {
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.arc(vx, vy, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+  }
+
+  function tick(now) {
+    if (!visible) { rafId = 0; return; }
+    if (!dragging && !reducedMotion.matches) {
+      rotY += 0.0028 + velY;
+      velY *= 0.92;
+    }
+    draw(now);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  redrawGlobe = () => draw(performance.now());
+
+  canvas.addEventListener("pointerdown", e => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    velY = 0;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    rotY += dx * 0.0085;
+    rotX = Math.max(-1.05, Math.min(1.05, rotX + dy * 0.0065));
+    velY = dx * 0.0018;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (reducedMotion.matches) draw(performance.now());
+  });
+  const endDrag = () => { dragging = false; };
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !rafId) {
+      if (reducedMotion.matches) draw(performance.now());
+      else rafId = requestAnimationFrame(tick);
+    }
+  }).observe(canvas);
+}
+
 /* ==================== INIT ==================== */
 async function init() {
   try {
@@ -628,12 +1103,17 @@ async function init() {
   if (aboutCount) aboutCount.textContent = "共 " + album.length + " 幅作品";
 
   wallOrder = interleaveBySeries(album);
-  byId("wall-info").textContent = (album === samples ? "样片选集" : "全部作品") + " · " + album.length + " 张 ↗";
+  syncWallInfo();
 
   bindFeaturedPrint();
   renderWall();
   buildFilters();
   renderGrid(null);
+  initVisitorGlobe();
+
+  let savedLang;
+  try { savedLang = localStorage.getItem("site-lang"); } catch {}
+  if (savedLang === "en") setLang("en");
 }
 
 init();
