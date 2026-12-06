@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Noto+Serif+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script defer src="gallery.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script defer src="gallery.js?v=6"></script>
 </head>
 <body id="top">
   <a class="skip" href="#about" data-i18n="skip">跳到个人介绍</a>
@@ -432,7 +432,7 @@
           <div class="visitors-copy">
             <p class="eyebrow" lang="en">GLOBE / FOOTPRINT</p>
             <h2 id="visitors-title" data-i18n="visTitle">访客地球</h2>
-            <p class="visitors-desc" data-i18n="visDesc">拖动球体自由旋转。标记出发地（湖北黄冈）与你当前的访问时区。</p>
+            <p class="visitors-desc" data-i18n="visDesc">记录来自世界各地的访问足迹。拖动球体可自由旋转，实时统计由 MapMyVisitors 提供。</p>
             <div class="visitors-meta">
               <div class="vmeta-row">
                 <span class="vmeta-key" data-i18n="visHomeKey">出发地</span>
@@ -445,8 +445,7 @@
             </div>
           </div>
           <div class="globe-wrap" id="visitor-globe-slot">
-            <!-- 如需接入 MapMyVisitors 全球跨访客统计，可将下方 canvas 替换为官方提供的 <script id="mapmyvisitors" src="//mapmyvisitors.com/globe.js?d=YOUR_ID"></script> -->
-            <canvas id="visitor-globe" width="220" height="220" aria-label="交互式 3D 访客地球"></canvas>
+            <script type="text/javascript" id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d=Z1JHiAdhU_mK951Qa8ZZzDisb-Q4g04Vjf4JRNBH03A"></script>
           </div>
         </div>
       </section>

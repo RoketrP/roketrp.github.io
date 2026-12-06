@@ -180,7 +180,7 @@ const I18N_EN = {
   archiveTitle: "Photography",
   archiveNote: "Photography is not only a way to document life, but a way of observing the world.",
   visTitle: "Visitor Globe",
-  visDesc: "Drag to rotate. Marking home base (Huanggang, CN) and your current viewing timezone.",
+  visDesc: "Tracking visits from around the world. Drag to rotate; live visitor stats powered by MapMyVisitors.",
   visHomeKey: "Home",
   visHomeVal: "Huanggang, CN · 30.45°N, 114.87°E",
   visNowKey: "Current",
@@ -461,7 +461,6 @@ const siteHeader = byId("site-header");
 const exhibitSection = byId("exhibit");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 let headerOnPaper = false;
-let redrawGlobe = null;
 
 function syncThemeColor() {
   if (!themeColorMeta) return;
@@ -488,7 +487,6 @@ function setTheme(theme) {
         : (theme === "dark" ? "切换到浅色纸本主题" : "切换到深色暗房主题")
     );
   }
-  if (redrawGlobe) redrawGlobe();
 }
 
 let savedTheme;
@@ -815,259 +813,15 @@ stage.addEventListener("touchend", event => {
   startTouch = null;
 }, { passive: true });
 
-/* ==================== INTERACTIVE 3D VISITOR GLOBE ==================== */
-function initVisitorGlobe() {
-  const canvas = byId("visitor-globe");
-  if (!canvas || !canvas.getContext) return;
-  const ctx = canvas.getContext("2d");
-
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const size = 220;
-  canvas.width = size * dpr;
-  canvas.height = size * dpr;
-  ctx.scale(dpr, dpr);
-
-  // Simplified real-world landmass polygons [lon, lat] for crisp dot-matrix globe
-  const LAND_POLYGONS = [
-    [[-166,64],[-140,69],[-115,69],[-92,62],[-80,52],[-66,46],[-75,35],[-81,25],[-97,25],[-106,20],[-88,13],[-84,10],[-94,15],[-110,24],[-117,32],[-124,42],[-130,54],[-152,60]],
-    [[-80,10],[-62,11],[-48,0],[-35,-6],[-38,-18],[-48,-28],[-58,-38],[-66,-52],[-72,-54],[-74,-40],[-71,-18],[-81,-5]],
-    [[-9,36],[-9,43],[0,49],[8,54],[14,55],[24,60],[32,68],[20,70],[8,61],[4,51],[-4,48],[-8,40]],
-    [[-6,50],[2,51],[0,58],[-6,57]],
-    [[-17,15],[-6,35],[10,37],[32,31],[43,12],[51,11],[40,-10],[32,-26],[20,-35],[12,-18],[8,4],[-8,5]],
-    [[28,41],[42,42],[56,66],[95,72],[136,70],[166,64],[152,54],[136,44],[122,40],[121,30],[114,22],[108,15],[102,10],[100,18],[92,22],[78,8],[67,24],[56,24],[45,14],[35,30]],
-    [[130,31],[136,34],[141,38],[144,44],[140,42],[135,36]],
-    [[114,-22],[122,-18],[132,-12],[143,-11],[153,-26],[148,-38],[136,-35],[115,-34]],
-    [[-52,60],[-42,60],[-20,72],[-30,82],[-60,78],[-56,68]]
-  ];
-
-  function pointInPoly(lon, lat, poly) {
-    let inside = false;
-    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-      const xi = poly[i][0], yi = poly[i][1];
-      const xj = poly[j][0], yj = poly[j][1];
-      if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) {
-        inside = !inside;
-      }
-    }
-    return inside;
-  }
-
-  function toVec(latDeg, lonDeg) {
-    const lat = latDeg * Math.PI / 180;
-    const lon = lonDeg * Math.PI / 180;
-    return [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
-  }
-
-  // Sample spherical grid over continents
-  const dots = [];
-  for (let lat = -60; lat <= 78; lat += 5.5) {
-    const lonStep = Math.max(5.5, 5.5 / Math.max(0.28, Math.cos(lat * Math.PI / 180)));
-    for (let lon = -180; lon < 180; lon += lonStep) {
-      if (LAND_POLYGONS.some(poly => pointInPoly(lon, lat, poly))) {
-        dots.push(toVec(lat, lon));
-      }
-    }
-  }
-
-  const HOME = { lat: 30.45, lon: 114.87 }; // Huanggang, Hubei, CN
-  const TZ_COORDS = {
-    "Asia/Shanghai": [31.2, 121.5], "Asia/Chongqing": [29.6, 106.5], "Asia/Hong_Kong": [22.3, 114.2],
-    "Asia/Taipei": [25.0, 121.5], "Asia/Tokyo": [35.7, 139.7], "Asia/Seoul": [37.6, 127.0],
-    "Asia/Singapore": [1.3, 103.8], "Asia/Bangkok": [13.7, 100.5], "Asia/Kolkata": [28.6, 77.2],
-    "Asia/Dubai": [25.2, 55.3], "Europe/London": [51.5, -0.1], "Europe/Paris": [48.9, 2.3],
-    "Europe/Berlin": [52.5, 13.4], "Europe/Zurich": [47.4, 8.5], "Europe/Moscow": [55.8, 37.6],
-    "America/New_York": [40.7, -74.0], "America/Chicago": [41.9, -87.6], "America/Denver": [39.7, -105.0],
-    "America/Los_Angeles": [34.0, -118.2], "America/Toronto": [43.7, -79.4], "America/Sao_Paulo": [-23.5, -46.6],
-    "Australia/Sydney": [-33.9, 151.2], "Pacific/Auckland": [-36.8, 174.8]
-  };
-
-  let tz = "UTC";
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch {}
+/* ==================== VISITOR TIMEZONE ==================== */
+function initVisitorTimezone() {
   const tzEl = byId("visitor-tz");
-  if (tzEl) tzEl.textContent = tz;
-
-  const visitorCoord = TZ_COORDS[tz] || [20, -(new Date().getTimezoneOffset() / 4)];
-  const homeVec = toVec(HOME.lat, HOME.lon);
-  const visVec = toVec(visitorCoord[0], visitorCoord[1]);
-  const distSq = (homeVec[0] - visVec[0]) ** 2 + (homeVec[1] - visVec[1]) ** 2 + (homeVec[2] - visVec[2]) ** 2;
-  const showArc = distSq > 0.04;
-
-  // Build interpolated great-circle arc between home and visitor when distinct
-  const arcPts = [];
-  if (showArc) {
-    const steps = 28;
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const x = homeVec[0] * (1 - t) + visVec[0] * t;
-      const y = homeVec[1] * (1 - t) + visVec[1] * t;
-      const z = homeVec[2] * (1 - t) + visVec[2] * t;
-      const len = Math.hypot(x, y, z) || 1;
-      const lift = 1 + 0.14 * Math.sin(Math.PI * t);
-      arcPts.push([x / len * lift, y / len * lift, z / len * lift]);
-    }
+  if (!tzEl) return;
+  try {
+    tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    tzEl.textContent = "UTC";
   }
-
-  // Start facing East Asia (Huanggang)
-  let rotY = -HOME.lon * Math.PI / 180;
-  let rotX = 0.34;
-  let velY = 0;
-  let dragging = false;
-  let lastX = 0;
-  let lastY = 0;
-  let visible = false;
-  let rafId = 0;
-
-  function project(v) {
-    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-    const x1 = v[0] * cosY + v[2] * sinY;
-    const z1 = -v[0] * sinY + v[2] * cosY;
-    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-    const y2 = v[1] * cosX - z1 * sinX;
-    const z2 = v[1] * sinX + z1 * cosX;
-    const r = 92;
-    return [size / 2 + x1 * r, size / 2 - y2 * r, z2];
-  }
-
-  function draw(now) {
-    const styles = getComputedStyle(document.documentElement);
-    const ink = styles.getPropertyValue("--ink").trim() || "#1b1a18";
-    const accent = styles.getPropertyValue("--accent").trim() || "#8f4f2b";
-    const rule = styles.getPropertyValue("--rule").trim() || "#e2ddd3";
-
-    ctx.clearRect(0, 0, size, size);
-    const cx = size / 2, cy = size / 2, r = 92;
-
-    // Outer meridian rim
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = rule;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // Subtle graticule rings
-    ctx.strokeStyle = rule;
-    ctx.globalAlpha = 0.45;
-    ctx.lineWidth = 0.7;
-    for (const lat of [-30, 0, 30]) {
-      ctx.beginPath();
-      let started = false;
-      for (let lon = -180; lon <= 180; lon += 10) {
-        const [px, py, pz] = project(toVec(lat, lon));
-        if (pz > 0) {
-          if (!started) { ctx.moveTo(px, py); started = true; }
-          else ctx.lineTo(px, py);
-        } else {
-          started = false;
-        }
-      }
-      ctx.stroke();
-    }
-
-    // Landmass dot matrix
-    ctx.fillStyle = ink;
-    for (let i = 0; i < dots.length; i++) {
-      const [px, py, pz] = project(dots[i]);
-      if (pz < -0.15) continue;
-      const front = (pz + 0.15) / 1.15;
-      ctx.globalAlpha = 0.08 + front * 0.56;
-      ctx.beginPath();
-      ctx.arc(px, py, 0.7 + front * 0.85, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Great-circle arc when visitor is outside East China
-    if (showArc) {
-      ctx.beginPath();
-      let started = false;
-      for (const pt of arcPts) {
-        const [px, py, pz] = project(pt);
-        if (pz > -0.05) {
-          if (!started) { ctx.moveTo(px, py); started = true; }
-          else ctx.lineTo(px, py);
-        } else {
-          started = false;
-        }
-      }
-      ctx.strokeStyle = accent;
-      ctx.globalAlpha = 0.55;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-    }
-
-    // Home marker (Huanggang) with gentle pulse
-    const [hx, hy, hz] = project(homeVec);
-    if (hz > -0.05) {
-      const pulse = reducedMotion.matches ? 0.5 : (Math.sin(now / 700) + 1) / 2;
-      ctx.strokeStyle = accent;
-      ctx.globalAlpha = 0.25 + (1 - pulse) * 0.45;
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.arc(hx, hy, 4.5 + pulse * 5.5, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = accent;
-      ctx.globalAlpha = 0.95;
-      ctx.beginPath();
-      ctx.arc(hx, hy, 2.8, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Visitor marker if distinct
-    if (showArc) {
-      const [vx, vy, vz] = project(visVec);
-      if (vz > -0.05) {
-        ctx.fillStyle = ink;
-        ctx.globalAlpha = 0.85;
-        ctx.beginPath();
-        ctx.arc(vx, vy, 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    ctx.globalAlpha = 1;
-  }
-
-  function tick(now) {
-    if (!visible) { rafId = 0; return; }
-    if (!dragging && !reducedMotion.matches) {
-      rotY += 0.0028 + velY;
-      velY *= 0.92;
-    }
-    draw(now);
-    rafId = requestAnimationFrame(tick);
-  }
-
-  redrawGlobe = () => draw(performance.now());
-
-  canvas.addEventListener("pointerdown", e => {
-    dragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    velY = 0;
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    rotY += dx * 0.0085;
-    rotX = Math.max(-1.05, Math.min(1.05, rotX + dy * 0.0065));
-    velY = dx * 0.0018;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    if (reducedMotion.matches) draw(performance.now());
-  });
-  const endDrag = () => { dragging = false; };
-  canvas.addEventListener("pointerup", endDrag);
-  canvas.addEventListener("pointercancel", endDrag);
-
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible && !rafId) {
-      if (reducedMotion.matches) draw(performance.now());
-      else rafId = requestAnimationFrame(tick);
-    }
-  }).observe(canvas);
 }
 
 /* ==================== INIT ==================== */
@@ -1109,7 +863,7 @@ async function init() {
   renderWall();
   buildFilters();
   renderGrid(null);
-  initVisitorGlobe();
+  initVisitorTimezone();
 
   let savedLang;
   try { savedLang = localStorage.getItem("site-lang"); } catch {}
