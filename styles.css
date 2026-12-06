@@ -49,7 +49,7 @@ button { cursor: pointer; background: transparent; border: 0; padding: 0; }
 a { text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-xs); }
 [hidden] { display: none !important; }
-h1, h2, h3, p, figure, ol { margin: 0; }
+h1, h2, h3, p, figure, ol, ul { margin: 0; }
 
 .skip {
   position: fixed;
@@ -861,6 +861,50 @@ h1 {
 }
 
 /* ==================== EXPERIENCE TIMELINE ==================== */
+.exp-metrics {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.metrics-eyebrow {
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  margin-bottom: 14px;
+}
+.metrics-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.metrics-sub {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 14px;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.metric-num {
+  font: 400 28px/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.metrics-sub .metric-num {
+  font-size: 21px;
+}
+.metric-label {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .timeline {
   list-style: none;
   padding: 0;
@@ -870,14 +914,15 @@ h1 {
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
   gap: 18px;
-  align-items: baseline;
-  padding: 20px 0;
+  align-items: start;
+  padding: 26px 0;
   border-bottom: 1px solid var(--rule);
 }
 .timeline-year {
   font: 500 12.5px/1 var(--mono);
   letter-spacing: 0.04em;
   color: var(--faint);
+  padding-top: 5px;
 }
 .timeline-item.is-current .timeline-year {
   display: inline-flex;
@@ -894,10 +939,97 @@ h1 {
   background: var(--accent);
   flex-shrink: 0;
 }
-.timeline-item p {
-  font-size: 15px;
-  line-height: 1.85;
+.timeline-body { min-width: 0; }
+.timeline-title {
+  font: 550 16.5px/1.35 var(--sans);
+  letter-spacing: -0.01em;
   color: var(--ink);
+}
+.timeline-text {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.88;
+  color: var(--muted);
+}
+.timeline-gap { margin-top: 14px; }
+
+.honor-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 13px;
+  display: grid;
+  gap: 8px;
+}
+.honor-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.honor-tier {
+  flex-shrink: 0;
+  font: 500 11px/1 var(--sans);
+  padding: 3px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.honor-tier.is-gold {
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.more-honors {
+  margin-top: 10px;
+}
+.more-honors summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--faint);
+  padding: 3px 0;
+  transition: color .2s ease;
+}
+.more-honors summary::-webkit-details-marker { display: none; }
+.more-honors summary::before {
+  content: "+";
+  font: 500 12px/1 var(--mono);
+  color: var(--accent);
+}
+.more-honors[open] summary::before { content: "−"; }
+.more-honors summary:hover { color: var(--accent); }
+.more-honors .honor-list { margin-top: 10px; }
+
+.pub-cite {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-xs);
+}
+.pub-meta {
+  font: 500 10.5px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.pub-title {
+  margin-top: 7px;
+  font: 400 14.5px/1.5 var(--serif);
+  color: var(--ink);
+}
+.pub-desc {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
 }
 
 /* ==================== PHOTOGRAPHY ARCHIVE ==================== */
@@ -1210,11 +1342,15 @@ body:has(dialog[open]) { overflow: hidden; }
   .research-desc { font-size: 14px; }
 
   .timeline-item {
-    grid-template-columns: 58px minmax(0, 1fr);
-    gap: 12px;
-    padding: 16px 0;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 20px 0;
   }
-  .timeline-item p { font-size: 14.5px; }
+  .timeline-year { padding-top: 0; }
+  .honor-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
 
   #filters { gap: 16px; }
   .grid { gap: 12px; }
