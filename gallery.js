@@ -179,10 +179,8 @@ const I18N_EN = {
   eNowText: "Focusing on pattern recognition, computer vision, and vision-language models—studying small-object visual grounding in complex scenes via adaptive cropping, spatial semantics, and fine-grained localization.",
   archiveTitle: "Photography",
   archiveNote: "Photography is not only a way to document life, but a way of observing the world.",
-  visTitle: "Visitor Globe",
-  visDesc: "Tracking visits from around the world. Drag to rotate; live visitor stats powered by MapMyVisitors.",
-  visHomeKey: "Home",
-  visHomeVal: "Huanggang, CN · 30.45°N, 114.87°E",
+  visTitle: "Visitor Map",
+  visDesc: "Tracking visits from around the world; live visitor map powered by MapMyVisitors.",
   visNowKey: "Current",
   replay: "Replay Intro ↗",
   backTop: "Back to Wall ↑",
@@ -813,15 +811,31 @@ stage.addEventListener("touchend", event => {
   startTouch = null;
 }, { passive: true });
 
-/* ==================== VISITOR TIMEZONE ==================== */
+/* ==================== VISITOR TIMEZONE & MAP FALLBACK ==================== */
 function initVisitorTimezone() {
   const tzEl = byId("visitor-tz");
-  if (!tzEl) return;
-  try {
-    tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  } catch {
-    tzEl.textContent = "UTC";
+  if (tzEl) {
+    try {
+      tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    } catch {
+      tzEl.textContent = "UTC";
+    }
   }
+  const slot = byId("visitor-globe-slot");
+  if (!slot) return;
+  setTimeout(() => {
+    if (slot.querySelector("canvas, img, svg, iframe")) return;
+    const link = document.createElement("a");
+    link.href = "https://mapmyvisitors.com/web/1c9vy";
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.title = "Visit tracker";
+    const img = document.createElement("img");
+    img.src = "https://mapmyvisitors.com/map.png?d=V9FXsU_sfaUBwPcvNiNMFJq21YMuGG4PwdqXkzcn2Xo&cl=ffffff";
+    img.alt = currentLang === "en" ? "Visitor Map" : "访客地图";
+    link.append(img);
+    slot.append(link);
+  }, 2500);
 }
 
 /* ==================== INIT ==================== */
