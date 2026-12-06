@@ -28,32 +28,36 @@ const samples = [
   series,
   alt,
   author,
+  w: 1500,
+  h: 1000,
   source: "https://unsplash.com/photos/" + source
 }));
 
-// Pre-generated fast thumbnails for existing photos; any newly added photo falls back cleanly to its full src.
-const KNOWN_THUMBS = new Set([
-  "photos/胶片/01-暮色残影.webp",
-  "photos/胶片/02-林间栈道.webp",
-  "photos/胶片/03-门前纳凉.webp",
-  "photos/胶片/04-花间余光.webp",
-  "photos/城景/01-窗中摩天轮.webp",
-  "photos/城景/02-维港长椅.webp",
-  "photos/城景/03-祈年殿一隅.webp",
-  "photos/城景/04-穿桥列车.webp",
-  "photos/城景/05-晴空与藤.webp",
-  "photos/山海/01-碧海航迹.webp",
-  "photos/山海/02-暮色海鸥.webp",
-  "photos/山海/03-碎金水面.webp",
-  "photos/山海/04-湖畔空椅.webp",
-  "photos/山海/05-芦苇与远山.webp",
-  "photos/山海/06-林海公路.webp",
-  "photos/山海/07-云端日出.webp",
-  "photos/草木/01-秋枫仰望.webp",
-  "photos/草木/02-新绿光斑.webp",
-  "photos/草木/03-叶隙微光.webp"
-]);
+// Exact pixel dimensions for zero-CLS balanced masonry & orientation-matched exhibit lanes.
+// Newly added future photos automatically work with a graceful default ratio.
+const PHOTO_DIMS = {
+  "photos/胶片/01-暮色残影.webp": [2200, 1459],
+  "photos/胶片/02-林间栈道.webp": [1458, 2200],
+  "photos/胶片/03-门前纳凉.webp": [1458, 2200],
+  "photos/胶片/04-花间余光.webp": [2200, 1459],
+  "photos/城景/01-窗中摩天轮.webp": [2200, 2022],
+  "photos/城景/02-维港长椅.webp": [2200, 1809],
+  "photos/城景/03-祈年殿一隅.webp": [1650, 2200],
+  "photos/城景/04-穿桥列车.webp": [2200, 1466],
+  "photos/城景/05-晴空与藤.webp": [1971, 2200],
+  "photos/山海/01-碧海航迹.webp": [2200, 1179],
+  "photos/山海/02-暮色海鸥.webp": [2200, 1650],
+  "photos/山海/03-碎金水面.webp": [2200, 1650],
+  "photos/山海/04-湖畔空椅.webp": [2200, 1650],
+  "photos/山海/05-芦苇与远山.webp": [2200, 1650],
+  "photos/山海/06-林海公路.webp": [1237, 2200],
+  "photos/山海/07-云端日出.webp": [1650, 2200],
+  "photos/草木/01-秋枫仰望.webp": [2200, 1650],
+  "photos/草木/02-新绿光斑.webp": [2200, 1466],
+  "photos/草木/03-叶隙微光.webp": [640, 427]
+};
 
+const KNOWN_THUMBS = new Set(Object.keys(PHOTO_DIMS));
 const SERIES_ORDER = ["胶片", "城景", "山海", "草木"];
 const CAMERA_NAME_RE = /^(?:IMG|DSC|DSCF|PXL|MVIMG|R|L|P|DJI)[-_ ]?\d+(?:[ _-]\d+)?$|^\d{6,}(?:[ _-]\d+)?$|^[0-9a-f]{16,}(?:[ _-]\d+)?$/i;
 
@@ -82,6 +86,7 @@ function photoFromPath(path) {
   const thumb = KNOWN_THUMBS.has(path)
     ? encodePath("assets/photo-thumbs/" + path.slice("photos/".length))
     : undefined;
+  const dims = PHOTO_DIMS[path];
   return {
     path,
     src: encodePath(path),
@@ -89,7 +94,9 @@ function photoFromPath(path) {
     title,
     alt: series + " · " + title,
     series,
-    author: "Shiyu Chen"
+    author: "Shiyu Chen",
+    w: dims ? dims[0] : 0,
+    h: dims ? dims[1] : 0
   };
 }
 
@@ -113,12 +120,41 @@ function credit(photo, target) {
   }
 }
 
-/* ==================== EXHIBIT WALL ==================== */
+/* ==================== ORIENTATION-AWARE EXHIBIT WALL ==================== */
 const wall = byId("wall");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = reducedMotion.matches;
 let wallOrder = [];
 let wallSize = "";
+
+function isTallPhoto(photo) {
+  return photo.w && photo.h ? photo.w / photo.h <= 1.24 : false;
+}
+
+function shuffleArray(list) {
+  const arr = list.slice();
+  for (let end = arr.length - 1; end > 0; end--) {
+    const pick = Math.floor(Math.random() * (end + 1));
+    [arr[end], arr[pick]] = [arr[pick], arr[end]];
+  }
+  return arr;
+}
+
+function interleaveBySeries(list) {
+  const bySeries = new Map();
+  for (const photo of list) {
+    if (!bySeries.has(photo.series)) bySeries.set(photo.series, []);
+    bySeries.get(photo.series).push(photo);
+  }
+  const result = [];
+  const queues = [...bySeries.values()];
+  while (queues.some(q => q.length)) {
+    for (const q of queues) {
+      if (q.length) result.push(q.shift());
+    }
+  }
+  return result;
+}
 
 function wallTile(photo, height, duplicate) {
   const tile = element("button", "tile");
@@ -153,10 +189,22 @@ function renderWall() {
   if (!width || !height) return;
 
   const still = album.length <= 3;
-  const columns = still ? album.length : width < 640 ? 2 : width < 960 ? 3 : Math.min(5, Math.ceil(album.length / 3));
-  const weights = Array.from({ length: columns }, (_, i) => still ? 1 : i % 2 ? 0.78 : 1.12);
+  // 4 balanced columns on wide desktop (2 landscape + 2 portrait) minimizes repetition while matching framing.
+  const columns = still ? album.length : width < 640 ? 2 : width < 980 ? 3 : 4;
+  const laneKinds = Array.from({ length: columns }, (_, i) => (i % 2 === 1 ? "tall" : "wide"));
+  const weights = laneKinds.map(kind => still ? 1 : kind === "tall" ? 0.82 : 1.18);
+
   wall.style.gridTemplateColumns = weights.map(n => "minmax(0," + n + "fr)").join(" ");
   wall.classList.toggle("still", still);
+
+  const tallPool = wallOrder.filter(isTallPhoto);
+  const widePool = wallOrder.filter(p => !isTallPhoto(p));
+  const useOrientationPools = tallPool.length >= 2 && widePool.length >= 2;
+
+  const tallLaneCount = laneKinds.filter(k => k === "tall").length;
+  const wideLaneCount = laneKinds.filter(k => k === "wide").length;
+  let tallCursor = 0;
+  let wideCursor = 0;
 
   const totalWeight = weights.reduce((a, b) => a + b, 0);
   const content = document.createDocumentFragment();
@@ -166,6 +214,8 @@ function renderWall() {
       content.append(wallTile(wallOrder[col], height, false));
       continue;
     }
+
+    const kind = laneKinds[col];
     const lane = element("div", "lane");
     const track = element("div", "track");
     const strip = element("div", "strip");
@@ -173,18 +223,32 @@ function renderWall() {
     mirror.setAttribute("aria-hidden", "true");
 
     const columnWidth = width * weights[col] / totalWeight;
-    const tileHeight = Math.round(Math.max(height / 3.9, columnWidth * (col % 2 ? 1.38 : 0.76)));
-    const photos = wallOrder.filter((_, index) => index % columns === col).slice(0, 8);
-    const rows = Math.max(Math.ceil(height / tileHeight) + 1, photos.length);
+    const aspectMultiplier = kind === "tall" ? 1.28 : 0.72;
+    const tileHeight = Math.round(Math.max(height / 3.6, columnWidth * aspectMultiplier));
 
+    let photos;
+    if (useOrientationPools) {
+      if (kind === "tall") {
+        const laneIdx = tallCursor++;
+        photos = tallPool.filter((_, idx) => idx % tallLaneCount === laneIdx);
+      } else {
+        const laneIdx = wideCursor++;
+        photos = widePool.filter((_, idx) => idx % wideLaneCount === laneIdx);
+      }
+    } else {
+      photos = wallOrder.filter((_, idx) => idx % columns === col);
+    }
+    if (!photos.length) photos = wallOrder.slice(0, 4);
+
+    const rows = Math.max(Math.ceil(height / tileHeight) + 1, photos.length);
     for (let row = 0; row < rows; row++) {
       const photo = photos[row % photos.length];
       strip.append(wallTile(photo, tileHeight, false));
       mirror.append(wallTile(photo, tileHeight, true));
     }
 
-    track.style.setProperty("--duration", Math.round(rows * tileHeight / (8.5 + col * 1.1)) + "s");
-    track.style.setProperty("--delay", -(col * 3.5 + 2) + "s");
+    track.style.setProperty("--duration", Math.round(rows * tileHeight / (8.2 + col * 1.15)) + "s");
+    track.style.setProperty("--delay", -(col * 3.8 + 2) + "s");
     track.append(strip, mirror);
     lane.append(track);
     content.append(lane);
@@ -205,12 +269,15 @@ function syncMotion() {
 
 byId("motion").onclick = () => { paused = !paused; syncMotion(); };
 byId("shuffle").onclick = () => {
-  const previous = wallOrder[0];
-  for (let end = wallOrder.length - 1; end > 0; end--) {
-    const pick = Math.floor(Math.random() * (end + 1));
-    [wallOrder[end], wallOrder[pick]] = [wallOrder[pick], wallOrder[end]];
+  const tall = shuffleArray(wallOrder.filter(isTallPhoto));
+  const wide = shuffleArray(wallOrder.filter(p => !isTallPhoto(p)));
+  const merged = [];
+  const maxLen = Math.max(tall.length, wide.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (i < wide.length) merged.push(wide[i]);
+    if (i < tall.length) merged.push(tall[i]);
   }
-  if (wallOrder[0] === previous && wallOrder.length > 1) wallOrder.push(wallOrder.shift());
+  wallOrder = merged.length ? merged : shuffleArray(wallOrder);
   renderWall();
 };
 
@@ -231,8 +298,21 @@ reducedMotion.addEventListener("change", () => {
   syncMotion();
 });
 
-/* ==================== THEME TOGGLE ==================== */
+/* ==================== UNIFIED HEADER & THEME ==================== */
+const siteHeader = byId("site-header");
+const exhibitSection = byId("exhibit");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+let headerOnPaper = false;
+
+function syncThemeColor() {
+  if (!themeColorMeta) return;
+  const isDark = document.documentElement.dataset.theme === "dark";
+  if (!headerOnPaper) {
+    themeColorMeta.content = "#0c0c0d";
+  } else {
+    themeColorMeta.content = isDark ? "#111112" : "#f6f4ef";
+  }
+}
 
 function setTheme(theme) {
   if (theme === "dark") {
@@ -240,9 +320,7 @@ function setTheme(theme) {
   } else {
     delete document.documentElement.dataset.theme;
   }
-  if (themeColorMeta) {
-    themeColorMeta.content = theme === "dark" ? "#111112" : "#0c0c0d";
-  }
+  syncThemeColor();
   for (const button of document.querySelectorAll(".theme")) {
     button.setAttribute("aria-label", theme === "dark" ? "切换到浅色纸本主题" : "切换到深色暗房主题");
   }
@@ -258,6 +336,14 @@ for (const button of document.querySelectorAll(".theme")) {
     setTheme(next);
     try { localStorage.setItem("site-theme", next); } catch {}
   };
+}
+
+if (siteHeader && exhibitSection) {
+  new IntersectionObserver(([entry]) => {
+    headerOnPaper = !entry.isIntersecting;
+    siteHeader.classList.toggle("is-paper", headerOnPaper);
+    syncThemeColor();
+  }, { rootMargin: "-62px 0px 0px 0px", threshold: 0 }).observe(exhibitSection);
 }
 
 /* ==================== OPENING CURTAIN ==================== */
@@ -289,6 +375,7 @@ function playOpening() {
   void opening.offsetWidth;
   opening.hidden = false;
   document.querySelector("main").inert = true;
+  try { sessionStorage.setItem("opening-seen", "1"); } catch {}
   introTimer = setTimeout(finishOpening, 3420);
 }
 
@@ -301,10 +388,13 @@ byId("replay").onclick = () => {
   history.replaceState(null, "", "#top");
   playOpening();
 };
-if (!location.hash) playOpening();
+
+let seenOpening = false;
+try { seenOpening = sessionStorage.getItem("opening-seen") === "1"; } catch {}
+if (!location.hash && !seenOpening) playOpening();
 
 /* ==================== NAV HIGHLIGHT & REVEAL ==================== */
-const navLinks = [...document.querySelectorAll(".nav-links a")];
+const navLinks = [...document.querySelectorAll(".site-nav a")];
 const sectionObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -313,7 +403,7 @@ const sectionObserver = new IntersectionObserver(entries => {
       else link.removeAttribute("aria-current");
     }
   }
-}, { rootMargin: "-10% 0px -52% 0px" });
+}, { rootMargin: "-14% 0px -54% 0px" });
 for (const link of navLinks) {
   const target = document.querySelector(link.hash);
   if (target) sectionObserver.observe(target);
@@ -332,7 +422,7 @@ if (!reducedMotion.matches) {
   for (const el of document.querySelectorAll(".reveal")) revealObserver.observe(el);
 }
 
-/* ==================== MASONRY PHOTOGRAPHY INDEX ==================== */
+/* ==================== SHORTEST-COLUMN BALANCED MASONRY ==================== */
 function gridColumnCount() {
   return window.innerWidth >= 860 ? 3 : 2;
 }
@@ -346,6 +436,7 @@ function renderGrid(series) {
   grid.style.setProperty("--cols", String(cols));
 
   const columns = Array.from({ length: cols }, () => element("div", "masonry-col"));
+  const colHeights = new Array(cols).fill(0);
 
   selection.forEach((photo, index) => {
     const card = element("button", "card");
@@ -353,6 +444,10 @@ function renderGrid(series) {
     card.setAttribute("aria-label", "查看大图：" + photo.title);
 
     const thumb = element("span", "thumb");
+    if (photo.w && photo.h) {
+      thumb.style.aspectRatio = photo.w + " / " + photo.h;
+    }
+
     const img = document.createElement("img");
     img.loading = "lazy";
     img.decoding = "async";
@@ -369,7 +464,15 @@ function renderGrid(series) {
 
     card.append(thumb, caption);
     card.onclick = () => openViewer(selection, index);
-    columns[index % cols].append(card);
+
+    // Place into the currently shortest column for an even book-like bottom edge
+    let targetCol = 0;
+    for (let c = 1; c < cols; c++) {
+      if (colHeights[c] < colHeights[targetCol]) targetCol = c;
+    }
+    const aspectHeight = photo.w && photo.h ? photo.h / photo.w : 0.75;
+    colHeights[targetCol] += aspectHeight + 0.22;
+    columns[targetCol].append(card);
   });
 
   grid.replaceChildren(...columns);
@@ -465,7 +568,6 @@ byId("viewer-prev").onclick = () => showInViewer(viewerIndex - 1);
 byId("viewer-next").onclick = () => showInViewer(viewerIndex + 1);
 byId("close").onclick = () => viewer.close();
 
-// Click empty stage area around the photo to dismiss
 byId("viewer-stage").addEventListener("click", event => {
   if (event.target === event.currentTarget) viewer.close();
 });
@@ -525,21 +627,7 @@ async function init() {
   const aboutCount = byId("about-count");
   if (aboutCount) aboutCount.textContent = "共 " + album.length + " 幅作品";
 
-  // Interleave series in wall order so each column displays a rich mix of tones
-  const bySeries = new Map();
-  for (const photo of album) {
-    if (!bySeries.has(photo.series)) bySeries.set(photo.series, []);
-    bySeries.get(photo.series).push(photo);
-  }
-  const interleaved = [];
-  const queues = [...bySeries.values()];
-  while (queues.some(q => q.length)) {
-    for (const q of queues) {
-      if (q.length) interleaved.push(q.shift());
-    }
-  }
-  wallOrder = interleaved;
-
+  wallOrder = interleaveBySeries(album);
   byId("wall-info").textContent = (album === samples ? "样片选集" : "全部作品") + " · " + album.length + " 张 ↗";
 
   bindFeaturedPrint();

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0c0d">
-  <meta name="description" content="Shiyu Chen（RoketrP）的摄影集与个人主页。浏览胶片与日常影像，了解我的 Apple 应用与交互实验项目。">
-  <title>Shiyu Chen · 摄影集与个人主页</title>
+  <meta name="description" content="Shiyu Chen（RoketrP）的个人主页与摄影集。黄冈师范学院电气工程及其自动化本科生，关注模式识别、计算机视觉与视觉语言模型，同时进行机器人开发、macOS / iOS 独立应用开发与摄影创作。">
+  <title>Shiyu Chen · 个人主页与摄影集</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="alternate icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script defer src="gallery.js?v=3"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Noto+Serif+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script defer src="gallery.js?v=4"></script>
 </head>
 <body id="top">
   <a class="skip" href="#about">跳到个人介绍</a>
@@ -43,39 +43,42 @@
         <span class="signature" lang="en">Shiyu Chen</span>
       </div>
       <span class="opening-rule" aria-hidden="true"></span>
-      <span class="opening-sub" lang="en">PHOTOGRAPHY · SOFTWARE</span>
+      <span class="opening-sub" lang="en">PHOTOGRAPHY · PERCEPTION</span>
     </div>
     <button id="skip-opening" type="button">跳过 ↗</button>
   </div>
 
-  <main>
-    <section class="exhibit" aria-label="动态摄影墙">
-      <header class="wall-head">
-        <a class="identity" href="#top">
-          <svg class="brand-mark" viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true">
-            <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-              <path d="M5 10V6.8A1.8 1.8 0 0 1 6.8 5H10"/>
-              <path d="M23 10V6.8A1.8 1.8 0 0 0 21.2 5H18"/>
-              <path d="M5 18v3.2A1.8 1.8 0 0 0 6.8 23H10"/>
-              <path d="M23 18v3.2a1.8 1.8 0 0 1-1.8 1.8H18"/>
-            </g>
-            <circle cx="14" cy="14" r="3.6" stroke="currentColor" stroke-width="1.35"/>
-            <circle cx="14" cy="14" r="1" fill="#d49b6a"/>
-          </svg>
-          <span class="identity-name">Shiyu Chen</span>
-          <small class="identity-handle">RoketrP</small>
-        </a>
-        <div class="head-actions">
-          <a href="#about">关于我</a>
-          <a href="#projects" class="head-secondary">作品</a>
-          <a href="#index" class="head-secondary">摄影集</a>
-          <button class="theme" type="button" aria-label="切换明暗主题">
-            <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </header>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="identity" href="#top">
+        <svg class="brand-mark" viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M5 10V6.8A1.8 1.8 0 0 1 6.8 5H10"/>
+            <path d="M23 10V6.8A1.8 1.8 0 0 0 21.2 5H18"/>
+            <path d="M5 18v3.2A1.8 1.8 0 0 0 6.8 23H10"/>
+            <path d="M23 18v3.2a1.8 1.8 0 0 1-1.8 1.8H18"/>
+          </g>
+          <circle cx="14" cy="14" r="3.6" stroke="currentColor" stroke-width="1.35"/>
+          <circle class="brand-dot" cx="14" cy="14" r="1" fill="#d49b6a"/>
+        </svg>
+        <span class="identity-name">Shiyu Chen</span>
+        <small class="identity-handle" lang="en">RoketrP</small>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#about">关于我</a>
+        <a href="#projects">作品</a>
+        <a href="#experience">经历</a>
+        <a href="#index">摄影集</a>
+        <button class="theme" type="button" aria-label="切换明暗主题">
+          <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <section class="exhibit" id="exhibit" aria-label="动态摄影墙">
       <div class="wall" id="wall" aria-label="摄影作品"></div>
       <noscript><p class="noscript-note">请启用 JavaScript 浏览摄影墙，或直接 <a href="#about">阅读个人介绍</a>。</p></noscript>
 
@@ -86,8 +89,8 @@
           <span class="foot-sep" aria-hidden="true"></span>
           <a href="#index" id="wall-info">摄影索引 ↗</a>
         </div>
-        <a class="down" href="#about" aria-label="向下浏览个人主页">
-          <span class="down-label">个人主页</span>
+        <a class="down" href="#about" aria-label="向下浏览个人介绍与作品">
+          <span class="down-label">关于我与作品</span>
           <span class="down-arrow" aria-hidden="true">↓</span>
         </a>
       </div>
@@ -96,31 +99,6 @@
     <p id="load-status" class="wrap" role="status" hidden></p>
 
     <div class="profile-shell">
-      <nav class="profile-nav" aria-label="个人主页导航">
-        <a class="identity" href="#top">
-          <svg class="brand-mark" viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
-            <g stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
-              <path d="M5 10V6.8A1.8 1.8 0 0 1 6.8 5H10"/>
-              <path d="M23 10V6.8A1.8 1.8 0 0 0 21.2 5H18"/>
-              <path d="M5 18v3.2A1.8 1.8 0 0 0 6.8 23H10"/>
-              <path d="M23 18v3.2a1.8 1.8 0 0 1-1.8 1.8H18"/>
-            </g>
-            <circle cx="14" cy="14" r="3.6" stroke="currentColor" stroke-width="1.4"/>
-            <circle cx="14" cy="14" r="1" fill="var(--accent)"/>
-          </svg>
-          <span class="identity-name">Shiyu Chen</span>
-        </a>
-        <div class="nav-links">
-          <a href="#about">关于我</a>
-          <a href="#projects">作品</a>
-          <a href="#index">摄影</a>
-          <button class="theme" type="button" aria-label="切换明暗主题">
-            <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </nav>
-
       <section class="profile wrap reveal" id="about" aria-labelledby="name">
         <div class="bio">
           <p class="eyebrow" lang="en">01 / ABOUT</p>
@@ -128,14 +106,16 @@
             <h1 id="name">Shiyu Chen</h1>
             <span class="handle" lang="en">@RoketrP</span>
           </div>
-          <p class="interests">模式识别 <span aria-hidden="true">/</span> 信号与系统 <span aria-hidden="true">/</span> 机器人感知</p>
+          <p class="interests">模式识别 <span aria-hidden="true">/</span> 计算机视觉 <span aria-hidden="true">/</span> 视觉语言模型</p>
+          <p class="roles">本科生 · 人工智能与自动化协会会长 · 独立开发者</p>
           <div class="bio-copy">
-            <p>我是 Shiyu Chen，目前最感兴趣的方向是<strong>模式识别</strong>，尤其关注视觉信息的表示。开发摄影工具「映位相机」时，我用参考图叠加的方式，帮助拍摄者回到旧照片的视角。这个过程也让我对背后的识别问题产生了兴趣：重访同一处地方，光照、季节和拍摄位置都可能改变，人仍能凭借建筑的轮廓或道路的走向认出它。我希望从图像特征提取与匹配入手，理解哪些视觉线索能经受这些变化，以及机器怎样利用它们识别场景。</p>
-            <p>学习信号与系统时，我把教材里的公式做成了交互式仿真，可以调节参数，同时观察波形和频谱。同一段信号换一种表示，原本混在一起的频率成分就清晰可见。这段经历影响了我思考模式识别的方式：面对一组观测，我习惯先问，怎样表示它，才能让真正有用的差异显现出来。后来参与双车协同实验，从仿真走到实车，也让我更加关心方法在现场的表现。接下来，我想把对模式识别的学习延伸到<strong>机器人的视觉感知</strong>，探索移动中的机器人如何从不同位置辨认同一处环境。</p>
+            <p>目前就读于黄冈师范学院电气工程及其自动化专业，担任人工智能与自动化协会会长。</p>
+            <p>我的主要兴趣是<strong>模式识别与计算机视觉</strong>，希望探索人工智能如何感知、理解和描述真实世界。目前正在开展复杂场景中小目标视觉定位的相关研究，尝试从模型结构、实验现象和算法机制出发，探索更加可靠的视觉定位方法。</p>
+            <p>在科研之外，我也参与机器人系统开发，并独立开发 macOS 和 iOS 应用。我喜欢将自己的想法转化为能够实际运行的产品，也喜欢通过摄影记录生活中值得留意的瞬间。</p>
           </div>
         </div>
 
-        <aside class="profile-card" aria-label="精选作品与链接">
+        <aside class="profile-card" aria-label="精选作品与个人信息">
           <figure class="featured-frame">
             <button id="featured-print" class="print-mat" type="button" aria-label="查看精选摄影大图">
               <img id="featured-img" src="assets/photo-thumbs/胶片/02-林间栈道.webp" alt="35mm 黑白胶片：林间木栈道" width="557" height="840">
@@ -144,87 +124,232 @@
           </figure>
           <div class="colophon">
             <div class="colophon-row">
+              <span class="colophon-key">学校</span>
+              <span class="colophon-val">黄冈师范学院</span>
+            </div>
+            <div class="colophon-row">
+              <span class="colophon-key">专业</span>
+              <span class="colophon-val">电气工程及其自动化</span>
+            </div>
+            <div class="colophon-row">
+              <span class="colophon-key">方向</span>
+              <span class="colophon-val" lang="en">Pattern Recognition &amp; Computer Vision</span>
+            </div>
+            <div class="colophon-row">
+              <span class="colophon-key">开发</span>
+              <span class="colophon-val" lang="en">Independent Developer</span>
+            </div>
+            <div class="colophon-row">
               <span class="colophon-key">器材</span>
-              <span class="colophon-val" lang="en">35mm · α6100 · iPhone</span>
+              <span class="colophon-val" lang="en">35mm · Sony α6100 · iPhone 16 Pro</span>
             </div>
             <a class="colophon-row colophon-link" href="https://github.com/RoketrP" target="_blank" rel="noreferrer">
-              <span class="colophon-key">GitHub</span>
-              <span class="colophon-val">@RoketrP <span class="arrow" aria-hidden="true">↗</span></span>
+              <span class="colophon-key" lang="en">GitHub</span>
+              <span class="colophon-val" lang="en">RoketrP <span class="arrow" aria-hidden="true">↗</span></span>
             </a>
             <a class="colophon-row colophon-link" href="#index">
               <span class="colophon-key">摄影集</span>
-              <span class="colophon-val"><span id="about-count">全部作品</span> <span class="arrow" aria-hidden="true">↓</span></span>
+              <span class="colophon-val" lang="en">Photography <span class="arrow" aria-hidden="true">↓</span></span>
             </a>
           </div>
         </aside>
       </section>
 
       <section class="projects wrap reveal" id="projects" aria-labelledby="projects-title">
-        <div class="section-intro">
-          <p class="eyebrow" lang="en">02 / WORKS</p>
-          <h2 id="projects-title">个人作品</h2>
+        <div class="projects-grid">
+          <div class="projects-aside">
+            <p class="eyebrow" lang="en">02 / RESEARCH &amp; WORKS</p>
+            <h2 id="projects-title">科研与作品</h2>
+            <p class="projects-lead">围绕模式识别与视觉定位展开本科科研，也在机器人系统、独立应用与专业仿真中持续动手实践。</p>
+            <p class="projects-meta" lang="en">01 RESEARCH · 05 PROJECTS</p>
+          </div>
+
+          <div class="works-column">
+            <article class="research-card" aria-labelledby="research-title">
+              <div class="research-top">
+                <span class="project-num" lang="en" aria-hidden="true">01</span>
+                <div class="project-icon project-icon-svg" aria-hidden="true">
+                  <svg viewBox="0 0 60 60" width="56" height="56" fill="none">
+                    <rect width="60" height="60" fill="#141416"/>
+                    <g stroke="rgba(242,239,233,0.08)" stroke-width="1">
+                      <path d="M15 8v44M30 8v44M45 8v44M8 15h44M8 30h44M8 45h44"/>
+                    </g>
+                    <rect x="13" y="13" width="34" height="34" rx="1.5" stroke="rgba(243,239,231,0.34)" stroke-width="1" stroke-dasharray="3 3"/>
+                    <g stroke="#d49b6a" stroke-width="1.8" stroke-linecap="round">
+                      <path d="M25 22h-4v4"/>
+                      <path d="M35 22h4v4"/>
+                      <path d="M25 38h-4v-4"/>
+                      <path d="M35 38h4v-4"/>
+                    </g>
+                    <circle cx="30" cy="30" r="2.4" fill="#f3efe7"/>
+                  </svg>
+                </div>
+                <div class="research-heading">
+                  <div class="project-head">
+                    <h3 id="research-title">复杂场景中的小目标视觉定位</h3>
+                    <span class="badge">研究中</span>
+                  </div>
+                  <p class="project-en" lang="en">Fine-grained Visual Grounding for Small Objects</p>
+                  <small>本科科研 · 模式识别 · 计算机视觉 · 视觉语言模型</small>
+                </div>
+              </div>
+              <p class="research-desc">基于 GroundingPI，研究复杂场景中小目标的视觉定位问题，探索局部裁剪、多尺度推理与自适应精细定位策略，分析不同空间上下文对模型定位表现的影响。</p>
+              <p class="research-topic"><span>当前研究课题</span>何时局部裁剪有助于航拍小目标定位——基于 GroundingPI 的配对实验研究</p>
+              <div class="research-foot">
+                <span class="research-stack" lang="en">Python · PyTorch · GroundingPI · VLM · Google Colab</span>
+                <span class="research-note">研究仓库暂不公开</span>
+              </div>
+            </article>
+
+            <p class="sub-eyebrow" lang="en">ROBOTICS &amp; INDEPENDENT APPS</p>
+
+            <div class="project-list">
+              <article class="project">
+                <span class="project-num" lang="en" aria-hidden="true">02</span>
+                <div class="project-icon project-icon-svg" aria-hidden="true">
+                  <svg viewBox="0 0 60 60" width="56" height="56" fill="none">
+                    <rect width="60" height="60" fill="#141416"/>
+                    <g stroke="rgba(242,239,233,0.08)" stroke-width="1">
+                      <path d="M15 8v44M30 8v44M45 8v44M8 18h44M8 30h44M8 42h44"/>
+                    </g>
+                    <path d="M12 43 C19 42 22 28 31 24 C39 20 43 17 48 16" stroke="rgba(243,239,231,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M12 31 C20 31 24 38 33 36 C41 34 44 28 48 26" stroke="#d49b6a" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M23 29 L33 36" stroke="rgba(212,155,106,0.55)" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+                    <circle cx="23" cy="29" r="3.4" fill="#f3efe7"/>
+                    <circle cx="33" cy="36" r="3.4" fill="#d49b6a"/>
+                  </svg>
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>双车协同实验</h3>
+                    <span class="badge badge-subtle">工程实践</span>
+                  </div>
+                  <p class="project-en" lang="en">Dual-Robot Cooperative System</p>
+                  <small>机器人与自动控制 · ROS · Ubuntu · Gazebo · Python · 计算机视觉 · 运动控制</small>
+                  <p>围绕移动机器人的协同控制、环境感知与自主任务执行开展实验，涉及从仿真验证到实车部署的完整开发过程。</p>
+                </div>
+              </article>
+
+              <a class="project project-link" href="https://roketrp.github.io/QuotaBar/" target="_blank" rel="noreferrer">
+                <span class="project-num" lang="en" aria-hidden="true">03</span>
+                <div class="project-icon">
+                  <img src="assets/quotabar.webp" alt="" width="56" height="56">
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>QuotaBar</h3>
+                    <span class="badge badge-subtle">持续迭代</span>
+                    <span class="ext-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <small>macOS 应用 · Swift</small>
+                  <p>面向 AI 工具使用者的 macOS 菜单栏用量监控工具，降低查看 AI 使用额度与 Token 消耗的操作成本；后续将持续完善实时 Token 消耗速率与累计用量体验。</p>
+                </div>
+              </a>
+
+              <!-- App Store ID: 6801073643 | https://apps.apple.com/app/id6801073643（确认可下载后启用跳转按钮） -->
+              <article class="project">
+                <span class="project-num" lang="en" aria-hidden="true">04</span>
+                <div class="project-icon">
+                  <img src="assets/camera.webp" alt="" width="56" height="56">
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>映位相机</h3>
+                    <span class="badge">发布筹备中</span>
+                  </div>
+                  <small>iOS 应用 · Swift · 本地运行</small>
+                  <p>独立开发的 iOS 相机应用，采用无需自有后端的本地运行设计。导入参考图叠加在取景器上，对齐角度后再拍下眼前的变化。</p>
+                </div>
+              </article>
+
+              <article class="project">
+                <span class="project-num" lang="en" aria-hidden="true">05</span>
+                <div class="project-icon project-icon-svg" aria-hidden="true">
+                  <svg viewBox="0 0 60 60" width="56" height="56" fill="none">
+                    <rect width="60" height="60" fill="#141416"/>
+                    <rect x="10" y="16" width="11" height="11" rx="2.2" fill="rgba(243,239,231,0.12)" stroke="rgba(243,239,231,0.28)" stroke-width="1"/>
+                    <rect x="24.5" y="16" width="11" height="11" rx="2.2" fill="#d49b6a" fill-opacity="0.24" stroke="#d49b6a" stroke-width="1.3"/>
+                    <rect x="39" y="16" width="11" height="11" rx="2.2" fill="rgba(243,239,231,0.12)" stroke="rgba(243,239,231,0.28)" stroke-width="1"/>
+                    <rect x="10" y="31" width="11" height="11" rx="2.2" fill="#d49b6a" fill-opacity="0.24" stroke="#d49b6a" stroke-width="1.3"/>
+                    <rect x="24.5" y="31" width="25.5" height="11" rx="2.2" fill="rgba(243,239,231,0.12)" stroke="rgba(243,239,231,0.28)" stroke-width="1"/>
+                    <path d="M28 21.5l1.6 1.6 3.2-3.2" stroke="#f3efe7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13.5 36.5l1.6 1.6 3.2-3.2" stroke="#f3efe7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>WipeKeys</h3>
+                    <span class="badge badge-subtle">持续迭代</span>
+                  </div>
+                  <small>macOS 应用 · Swift · macOS</small>
+                  <p>为 Mac 用户设计的键盘清洁辅助工具，通过按键识别与可视化反馈，帮助用户清洁键盘并检查遗漏的按键。</p>
+                </div>
+              </article>
+
+              <a class="project project-link" href="https://github.com/RoketrP/Signal-Linear-System-WuDaZheng-Simulator" target="_blank" rel="noreferrer">
+                <span class="project-num" lang="en" aria-hidden="true">06</span>
+                <div class="project-icon project-icon-svg" aria-hidden="true">
+                  <svg viewBox="0 0 60 60" width="56" height="56" fill="none">
+                    <rect width="60" height="60" fill="#141416"/>
+                    <g stroke="rgba(242,239,233,0.08)" stroke-width="1">
+                      <path d="M15 8v44M30 8v44M45 8v44M8 18h44M8 30h44M8 42h44"/>
+                    </g>
+                    <line x1="8" y1="30" x2="52" y2="30" stroke="rgba(242,239,233,0.2)" stroke-width="1"/>
+                    <path d="M9 30 C13 30 14 14 19 14 C24 14 25 45 30 45 C35 45 37 21 42 21 C46 21 48 34 51 30" stroke="#d49b6a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <circle cx="19" cy="14" r="2.2" fill="#f3efe7"/>
+                    <circle cx="30" cy="45" r="2.2" fill="#f3efe7"/>
+                    <circle cx="42" cy="21" r="2" fill="#f3efe7" fill-opacity="0.85"/>
+                  </svg>
+                </div>
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3>信号与线性系统仿真</h3>
+                    <span class="ext-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <small>专业学习 · Python · 交互式仿真</small>
+                  <p>按吴大正教材章节编排交互实验，动手调整信号参数，直观观察卷积、频谱与系统响应。</p>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="project-list">
-          <article class="project">
-            <div class="project-icon">
-              <img src="assets/camera.webp" alt="" width="60" height="60">
-            </div>
-            <div class="project-body">
-              <div class="project-head">
-                <h3>映位相机</h3>
-                <span class="badge">筹备中</span>
-              </div>
-              <small>iPhone · Swift · 摄影</small>
-              <p>导入参考图，调整透明度、位置与角度，对齐后再拍一张。照片和前后对比图均在设备本地处理。</p>
-            </div>
-          </article>
+      <section class="experience wrap reveal" id="experience" aria-labelledby="experience-title">
+        <div class="experience-grid">
+          <div class="experience-aside">
+            <p class="eyebrow" lang="en">03 / EXPERIENCE</p>
+            <h2 id="experience-title">个人经历</h2>
+            <p class="projects-lead">从机器人竞赛到视觉感知科研，在持续的工程实践与组织协作中沉淀方向。</p>
+          </div>
 
-          <a class="project project-link" href="https://github.com/RoketrP/QuotaBar" target="_blank" rel="noreferrer">
-            <div class="project-icon">
-              <img src="assets/quotabar.webp" alt="" width="60" height="60">
-            </div>
-            <div class="project-body">
-              <div class="project-head">
-                <h3>QuotaBar</h3>
-                <span class="ext-arrow" aria-hidden="true">↗</span>
-              </div>
-              <small>macOS · Swift</small>
-              <p>从菜单栏实时查看 Codex 的五小时与每周额度，在额度将尽或重置时安静提醒。</p>
-            </div>
-          </a>
-
-          <a class="project project-link" href="https://github.com/RoketrP/Signal-Linear-System-WuDaZheng-Simulator" target="_blank" rel="noreferrer">
-            <div class="project-icon project-icon-svg" aria-hidden="true">
-              <svg viewBox="0 0 60 60" width="60" height="60" fill="none">
-                <rect width="60" height="60" fill="#141416"/>
-                <g stroke="rgba(242,239,233,0.08)" stroke-width="1">
-                  <path d="M15 8v44M30 8v44M45 8v44M8 18h44M8 30h44M8 42h44"/>
-                </g>
-                <line x1="8" y1="30" x2="52" y2="30" stroke="rgba(242,239,233,0.2)" stroke-width="1"/>
-                <path d="M9 30 C13 30 14 14 19 14 C24 14 25 45 30 45 C35 45 37 21 42 21 C46 21 48 34 51 30" stroke="#d49b6a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-                <circle cx="19" cy="14" r="2.2" fill="#f3efe7"/>
-                <circle cx="30" cy="45" r="2.2" fill="#f3efe7"/>
-                <circle cx="42" cy="21" r="2" fill="#f3efe7" fill-opacity="0.85"/>
-              </svg>
-            </div>
-            <div class="project-body">
-              <div class="project-head">
-                <h3>信号与线性系统仿真</h3>
-                <span class="ext-arrow" aria-hidden="true">↗</span>
-              </div>
-              <small>Python · 交互式学习</small>
-              <p>按吴大正教材章节编排交互实验，动手调整信号参数，直观观察卷积、频谱与系统响应。</p>
-            </div>
-          </a>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-year" lang="en">2024</span>
+              <p>参与机器人竞赛，获得省级三等奖。</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year" lang="en">2025</span>
+              <p>继续优化机器人系统，获得国家级一等奖。</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year" lang="en">2026</span>
+              <p>开展模式识别与计算机视觉相关科研实践，同时进行独立应用开发。</p>
+            </li>
+            <li class="timeline-item is-current">
+              <span class="timeline-year">目前</span>
+              <p>担任人工智能与自动化协会会长，组织技术培训、成员考核及相关实践活动。</p>
+            </li>
+          </ol>
         </div>
       </section>
 
       <section class="index wrap reveal" id="index" aria-labelledby="index-title">
         <div class="section-head">
           <div class="section-intro">
-            <p class="eyebrow" lang="en">03 / ARCHIVE</p>
+            <p class="eyebrow" lang="en">04 / ARCHIVE</p>
             <h2 id="index-title">摄影集 <small id="total" lang="en"></small></h2>
+            <p class="archive-note">摄影不仅是记录生活的方式，也是观察世界的一种方式。</p>
           </div>
           <div id="filters" aria-label="按系列查看" role="group"></div>
         </div>
