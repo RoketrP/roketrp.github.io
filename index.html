@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Noto+Serif+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script defer src="gallery.js?v=8"></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script defer src="gallery.js?v=9"></script>
 </head>
 <body id="top">
   <a class="skip" href="#about" data-i18n="skip">跳到个人介绍</a>
@@ -194,8 +194,44 @@
                   <small data-i18n="resMeta">本科科研 · 模式识别 · 计算机视觉 · 视觉语言模型</small>
                 </div>
               </div>
-              <p class="research-desc" data-i18n="resDesc">基于 GroundingPI，研究复杂场景中小目标的视觉定位问题，探索局部裁剪、多尺度推理与自适应精细定位策略，分析不同空间上下文对模型定位表现的影响。</p>
-              <p class="research-topic" data-i18n-html="resTopic"><span>当前研究课题</span>何时局部裁剪有助于航拍小目标定位——基于 GroundingPI 的配对实验研究</p>
+              <p class="research-topic" data-i18n-html="resTopic"><span>当前研究课题</span>何时局部裁剪有助于航拍小目标定位？</p>
+              <p class="research-desc" data-i18n="resDesc">我让 GroundingPI 根据同一句描述，在航拍原图和不同大小的裁剪图中寻找同一目标，比较目标大小和周围参照物变化时的定位结果。</p>
+              <figure class="grounding">
+                <div class="grounding-views">
+                  <div>
+                    <svg viewBox="0 0 1360 765" aria-hidden="true">
+                      <image href="assets/visdrone-a44.jpg" width="1360" height="765"/>
+                      <rect x="410" y="182" width="156" height="120" stroke="white"/>
+                    </svg>
+                    <span data-i18n="resScene">航拍原图 · 白框内为放大区域</span>
+                  </div>
+                  <div>
+                    <svg viewBox="410 182 156 120" aria-hidden="true">
+                      <image href="assets/visdrone-a44.jpg" width="1360" height="765"/>
+                      <rect x="458.779" y="212.883" width="63.984" height="71.216" class="prediction"/>
+                      <rect x="468" y="214" width="31" height="29" class="truth"/>
+                    </svg>
+                    <span data-i18n="resFull">整图定位</span> <small>IoU 0.197</small>
+                  </div>
+                  <div>
+                    <svg viewBox="410 182 156 120" aria-hidden="true">
+                      <image href="assets/visdrone-a44.jpg" width="1360" height="765"/>
+                      <rect x="467.687" y="213.990" width="29.950" height="28.870" class="prediction"/>
+                      <rect x="468" y="214" width="31" height="29" class="truth"/>
+                    </svg>
+                    <span data-i18n="resCrop">裁剪后定位</span> <small>IoU 0.942</small>
+                  </div>
+                </div>
+                <figcaption>
+                  <div class="grounding-key">
+                    <span class="truth" data-i18n="resTruth">标注框</span>
+                    <span class="prediction" data-i18n="resPred">预测框</span>
+                    <span data-i18n="resMetric">IoU 越接近 1，两框越重合</span>
+                  </div>
+                  <p data-i18n="resCase">这次要找的是白色面包车。整图预测框把下方的轿车也圈了进去，裁剪后只圈住了面包车。</p>
+                  <div class="grounding-credit"><span data-i18n="resCredit">配图改编自</span> <a href="https://aiskyeye.com/data-protection/" target="_blank" rel="noreferrer">VisDrone</a> · AISKYEYE, Tianjin University · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noreferrer">CC BY-NC-SA 3.0</a></div>
+                </figcaption>
+              </figure>
               <div class="research-foot">
                 <span class="research-stack" lang="en">Python · PyTorch · GroundingPI · VLM · Google Colab</span>
                 <span class="research-note" data-i18n="resPrivate">研究仓库暂不公开</span>
