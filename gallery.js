@@ -549,11 +549,24 @@ function setLang(lang) {
   }
 }
 
+// Pin the current block while translated text above it changes height.
+function mobileReadingAnchor() {
+  if (!matchMedia("(max-width: 640px)").matches) return null;
+  const readingLine = byId("site-header").offsetHeight + 32;
+  const blocks = document.querySelectorAll("main section[id], .research-card, .project, .timeline-item, #grid, footer");
+  return Array.from(blocks).reverse().find(el => el.getBoundingClientRect().top <= readingLine);
+}
+
 const langToggle = byId("lang-toggle");
 if (langToggle) {
   langToggle.onclick = () => {
     const next = currentLang === "en" ? "zh" : "en";
+    const anchor = mobileReadingAnchor();
+    const top = anchor?.getBoundingClientRect().top;
     setLang(next);
+    if (anchor) {
+      window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
+    }
     try { localStorage.setItem("site-lang", next); } catch {}
   };
 }

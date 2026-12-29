@@ -1466,6 +1466,18 @@ body:has(dialog[open]) { overflow: hidden; }
   .viewer-inner { padding: 12px 14px 16px; }
 }
 
+/* Keep the name and all controls within the narrow mobile header. */
+@media (max-width: 425px) {
+  html:lang(en) .header-inner { width: calc(100% - 20px); }
+  html:lang(en) .brand-mark { display: none; }
+  .identity-name { white-space: normal; }
+  html:lang(en) .site-nav { gap: clamp(5px, 10vw - 30px, 9px); }
+}
+
+@media (max-width: 340px) {
+  .identity .brand-mark { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .opening, .opening-glow, .opening-frame, .opening-stage, .opening-mark,
